@@ -1,26 +1,30 @@
+import Link from "next/link";
 import DatabaseStatusCard from "@/components/DatabaseStatusCard";
+import { getCurrentUser } from "@/lib/auth";
 
 const stageHighlights = [
   {
-    label: "Palette & Mobile Shell",
-    detail: "Forest green, sage, and warm ivory tokens configured for small screens first.",
+    label: "Private Student Accounts",
+    detail: "Bcrypt-hashed passwords, HTTP-only JWT cookies, and MongoDB-backed login rate limiting.",
   },
   {
-    label: "Next.js 16 Proxy Ready",
-    detail: "Uses src/proxy.js at the network boundary, ready for Stage 2 auth protection.",
+    label: "Two-Layer Route Security",
+    detail: "src/proxy.js guards private pages, and every API route verifies the logged-in user directly.",
   },
   {
-    label: "Serverless MongoDB Helper",
-    detail: "Cached Mongoose connection in src/lib/db.js with a live /api/health ping.",
+    label: "Food Preferences Profile",
+    detail: "Save your dietary rules, spice level, allergies, dislikes, and hostel cooking equipment.",
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getCurrentUser();
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-between px-5 py-10 sm:px-8 sm:py-14">
       <div>
         {/* Header mark */}
-        <header className="flex items-center justify-between">
+        <header className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
@@ -47,9 +51,31 @@ export default function HomePage() {
             </div>
           </div>
 
-          <span className="rounded-full border border-sage-soft bg-ivory-warm px-3 py-1 text-xs font-medium text-forest">
-            Stage 1
-          </span>
+          <div className="flex items-center gap-2">
+            {user ? (
+              <Link
+                href="/profile"
+                className="rounded-full bg-forest px-4 py-2 text-xs font-medium text-ivory transition hover:bg-forest-light sm:text-sm"
+              >
+                Open Profile
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-full border border-sage-soft bg-ivory-warm px-4 py-2 text-xs font-medium text-forest transition hover:bg-sage-muted sm:text-sm"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/register"
+                  className="rounded-full bg-forest px-4 py-2 text-xs font-medium text-ivory transition hover:bg-forest-light sm:text-sm"
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </div>
         </header>
 
         {/* Hero */}
@@ -65,6 +91,32 @@ export default function HomePage() {
             ingredients early, and cook simple meals with what they already
             have.
           </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            {user ? (
+              <Link
+                href="/profile"
+                className="inline-flex items-center justify-center rounded-full bg-forest px-6 py-3 text-sm font-medium text-ivory shadow-sm transition hover:bg-forest-light"
+              >
+                Continue as {user.name}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center justify-center rounded-full bg-forest px-6 py-3 text-sm font-medium text-ivory shadow-sm transition hover:bg-forest-light"
+                >
+                  Create free account
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex items-center justify-center rounded-full border border-sage-soft bg-white/80 px-6 py-3 text-sm font-medium text-forest transition hover:bg-sage-muted"
+                >
+                  Sign in
+                </Link>
+              </>
+            )}
+          </div>
         </section>
 
         {/* Live MongoDB Atlas check */}
@@ -72,11 +124,16 @@ export default function HomePage() {
           <DatabaseStatusCard />
         </div>
 
-        {/* Stage 1 checklist */}
+        {/* Stage 2 checklist */}
         <section className="mt-8 rounded-3xl border border-sage-soft/80 bg-ivory-warm/70 p-6">
-          <h2 className="font-serif text-lg font-medium text-forest-dark">
-            What is active in Stage 1
-          </h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-serif text-lg font-medium text-forest-dark">
+              What is active in Stage 2
+            </h2>
+            <span className="rounded-full border border-sage-soft bg-ivory px-3 py-1 text-xs font-medium text-forest">
+              Stage 2
+            </span>
+          </div>
           <ul className="mt-4 space-y-3.5">
             {stageHighlights.map((item) => (
               <li key={item.label} className="flex items-start gap-3">
@@ -97,8 +154,8 @@ export default function HomePage() {
       </div>
 
       <footer className="mt-12 border-t border-sage-soft/70 pt-6 text-xs text-ink-muted">
-        Next up in Stage 2: student accounts, login rate limiting, and your food
-        preferences profile.
+        Next up in Stage 3: private kitchen inventory with search, expiry
+        badges, and consumed/wasted tracking.
       </footer>
     </main>
   );
