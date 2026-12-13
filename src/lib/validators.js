@@ -257,6 +257,12 @@ export const moveToInventorySchema = z.object({
     .array(
       z.object({
         shoppingItemId: z.string().trim().min(1, "Shopping item ID is required."),
+        name: z
+          .string()
+          .trim()
+          .min(1, "Item name is required.")
+          .max(80, "Item name must be 80 characters or fewer.")
+          .optional(),
         quantity: z.coerce
           .number({ message: "Quantity must be a number." })
           .positive("Quantity must be greater than 0.")

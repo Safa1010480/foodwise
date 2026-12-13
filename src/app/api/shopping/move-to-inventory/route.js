@@ -70,10 +70,11 @@ export async function POST(request) {
         continue;
       }
 
+      const finalName = entry.name || claimed.name;
       docsToInsert.push({
         userId: user.id,
-        name: claimed.name,
-        normalizedName: claimed.name.toLowerCase(),
+        name: finalName,
+        normalizedName: finalName.toLowerCase(),
         quantity: entry.quantity,
         unit: entry.unit,
         category: entry.category,

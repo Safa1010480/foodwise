@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { RecipeBookDoodle } from "@/components/KitchenDoodles";
+import { getOrChoiceOptions } from "@/lib/ingredientParser";
 
 export default function RecipesClient() {
   const [recipes, setRecipes] = useState([]);
@@ -23,6 +24,8 @@ export default function RecipesClient() {
   const [expandedId, setExpandedId] = useState(null);
   const [busyFavId, setBusyFavId] = useState(null);
   const [busyShopId, setBusyShopId] = useState(null);
+  const [pickingRecipeId, setPickingRecipeId] = useState(null);
+  const [orSelections, setOrSelections] = useState({});
   const [explainingId, setExplainingId] = useState(null);
   const [explanations, setExplanations] = useState({});
 
@@ -92,7 +95,7 @@ export default function RecipesClient() {
     }
   }
 
-  async function handleAddMissingToShopping(recipe) {
+  async function submitMissingToShopping(recipe, chosenMap = {}) {
     if (!recipe.missingIngredients?.length) return;
     setBusyShopId(recipe.id);
     setError("");
@@ -100,7 +103,7 @@ export default function RecipesClient() {
 
     try {
       const items = recipe.missingIngredients.map((ing) => ({
-        name: ing.name,
+        name: chosenMap[ing.name] || ing.name,
         quantity: 1,
         unit: "pcs",
         sourceRecipeTitle: recipe.title,
@@ -117,6 +120,8 @@ export default function RecipesClient() {
         setError(data.error || "Could not add items to shopping list.");
         return;
       }
+
+      setPickingRecipeId(null);
 
       if (data.addedCount > 0) {
         setNotice(
@@ -136,6 +141,30 @@ export default function RecipesClient() {
     } finally {
       setBusyShopId(null);
     }
+  }
+
+  function handleAddMissingToShopping(recipe) {
+    if (!recipe.missingIngredients?.length) return;
+
+    const orItems = recipe.missingIngredients
+      .map((ing) => ({
+        originalName: ing.name,
+        options: getOrChoiceOptions(ing.name),
+      }))
+      .filter((entry) => entry.options.length > 0);
+
+    // If any missing ingredient is an "or" choice, let the user pick the actual item first
+    if (orItems.length > 0) {
+      const defaults = {};
+      for (const entry of orItems) {
+        defaults[entry.originalName] = entry.options[0];
+      }
+      setOrSelections(defaults);
+      setPickingRecipeId(recipe.id);
+      return;
+    }
+
+    submitMissingToShopping(recipe);
   }
 
   async function handleExplain(recipeId) {
@@ -536,6 +565,76 @@ export default function RecipesClient() {
                     {isExpanded ? "Hide Steps" : "View Ingredients & Steps"}
                   </button>
                 </div>
+
+                {/* Inline picker for "or" ingredients before adding to Shopping List */}
+                {pickingRecipeId === recipe.id && (
+                  <div className="mt-4 space-y-3 rounded-2xl border-[1.5px] border-ink bg-paper p-4">
+                    <p className="font-hand text-lg font-semibold text-rust">
+                      Pick the exact item(s) to add to your shopping list:
+                    </p>
+                    <div className="space-y-2.5">
+                      {recipe.missingIngredients
+                        .map((ing) => ({
+                          originalName: ing.name,
+                          options: getOrChoiceOptions(ing.name),
+                        }))
+                        .filter((entry) => entry.options.length > 0)
+                        .map((entry) => (
+                          <div
+                            key={entry.originalName}
+                            className="rounded-xl border border-ink/25 bg-cream p-3"
+                          >
+                            <p className="text-xs font-semibold text-ink">
+                              {entry.originalName}
+                            </p>
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {entry.options.map((opt) => (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  onClick={() =>
+                                    setOrSelections((prev) => ({
+                                      ...prev,
+                                      [entry.originalName]: opt,
+                                    }))
+                                  }
+                                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                                    orSelections[entry.originalName] === opt
+                                      ? "border-ink bg-rust text-cream"
+                                      : "border-ink/35 bg-paper text-ink hover:border-ink"
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        disabled={isShopBusy}
+                        onClick={() =>
+                          submitMissingToShopping(recipe, orSelections)
+                        }
+                        className="sketch-pill rounded-full bg-rust px-4 py-1.5 text-xs font-semibold text-cream hover:bg-rust-dark disabled:opacity-60"
+                      >
+                        {isShopBusy
+                          ? "Adding..."
+                          : "Confirm & Add to Shopping List"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPickingRecipeId(null)}
+                        className="rounded-full px-3 py-1.5 text-xs font-medium text-ink-muted hover:text-ink"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* AI Explanation & Substitutions Box */}
                 {aiData && (

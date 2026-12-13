@@ -5,11 +5,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { TeacupDoodle } from "@/components/KitchenDoodles";
 
-// Only real, active routes are listed here.
 const NAV_ITEMS = [
   {
     href: "/kitchen",
     label: "Kitchen",
+    mobilePrimary: true,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -29,6 +29,7 @@ const NAV_ITEMS = [
   {
     href: "/inventory",
     label: "Fridge",
+    mobilePrimary: true,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -48,6 +49,7 @@ const NAV_ITEMS = [
   {
     href: "/scan",
     label: "Scan",
+    mobilePrimary: true,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -66,6 +68,7 @@ const NAV_ITEMS = [
   {
     href: "/alerts",
     label: "Alerts",
+    mobilePrimary: true,
     showAlertBadge: true,
     icon: (
       <svg
@@ -86,6 +89,7 @@ const NAV_ITEMS = [
   {
     href: "/recipes",
     label: "Recipes",
+    mobilePrimary: false,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -103,7 +107,8 @@ const NAV_ITEMS = [
   },
   {
     href: "/shopping",
-    label: "List",
+    label: "Shopping",
+    mobilePrimary: false,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -120,8 +125,30 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/waste",
+    label: "Waste",
+    mobilePrimary: false,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <path d="M4 19h16" />
+        <rect x="6" y="11" width="3" height="8" rx="1" />
+        <rect x="10.5" y="7" width="3" height="12" rx="1" />
+        <rect x="15" y="13" width="3" height="6" rx="1" />
+      </svg>
+    ),
+  },
+  {
     href: "/profile",
     label: "Notebook",
+    mobilePrimary: false,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -144,6 +171,7 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
   const [alertCount, setAlertCount] = useState(initialAlertCount);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const refreshAlertCount = useCallback(async () => {
     try {
@@ -154,12 +182,13 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
         setAlertCount(data.counts.total);
       }
     } catch {
-      // Keep the last known count on transient network hiccups
+      // Keep last known count on transient network hiccups
     }
   }, []);
 
   useEffect(() => {
     refreshAlertCount();
+    setMobileMenuOpen(false);
   }, [pathname, refreshAlertCount]);
 
   useEffect(() => {
@@ -186,6 +215,12 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
     }
   }
 
+  const primaryMobileItems = NAV_ITEMS.filter((i) => i.mobilePrimary);
+  const moreMobileItems = NAV_ITEMS.filter((i) => !i.mobilePrimary);
+  const isMoreActive = moreMobileItems.some(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
+  );
+
   return (
     <>
       {/* Desktop Vintage Kitchen Sidebar */}
@@ -200,7 +235,10 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
           </div>
         </Link>
 
-        <nav aria-label="Main navigation" className="mt-7 flex-1 space-y-2">
+        <nav
+          aria-label="Main navigation"
+          className="mt-6 flex-1 space-y-1.5 overflow-y-auto pr-1"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -209,7 +247,7 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-sm font-medium transition ${
+                className={`flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2 text-sm font-medium transition ${
                   isActive
                     ? "border-ink bg-rust text-cream shadow-[2px_2px_0_rgba(28,26,23,0.2)]"
                     : "border-transparent text-ink-muted hover:border-ink/40 hover:bg-cream hover:text-ink"
@@ -237,7 +275,7 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
           })}
         </nav>
 
-        <div className="mt-6 rounded-2xl border-[1.5px] border-ink bg-cream p-3.5 shadow-[2px_2px_0_rgba(28,26,23,0.12)]">
+        <div className="mt-4 rounded-2xl border-[1.5px] border-ink bg-cream p-3.5 shadow-[2px_2px_0_rgba(28,26,23,0.12)]">
           <p className="truncate font-serif text-sm font-semibold text-ink">
             {user?.name}
           </p>
@@ -267,13 +305,73 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
         </span>
       </header>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile "More" Drawer Sheet (keeps bottom bar clean with 5 spacious buttons) */}
+      {mobileMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="More kitchen pages"
+          className="fixed inset-0 z-30 flex items-end bg-ink/40 md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full rounded-t-3xl border-t-2 border-ink bg-paper px-5 pb-24 pt-5 shadow-xl"
+          >
+            <div className="mb-3 flex items-center justify-between border-b border-dashed border-ink/35 pb-2">
+              <span className="font-hand text-xl font-semibold text-rust">
+                More Kitchen Rooms
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-full border border-ink/40 bg-cream px-2.5 py-0.5 text-xs font-medium text-ink"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {moreMobileItems.map((item) => {
+                const isActive =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-sm font-medium ${
+                      isActive
+                        ? "border-ink bg-rust text-cream"
+                        : "border-ink/35 bg-cream text-ink"
+                    }`}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={signingOut}
+              className="mt-4 w-full rounded-2xl border border-ink/50 bg-cream py-2.5 text-xs font-semibold text-rust-dark disabled:opacity-60"
+            >
+              {signingOut ? "Signing out..." : `Sign out (${user?.email})`}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Bottom Navigation (5 spacious buttons) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-20 border-t-[1.5px] border-ink bg-paper/95 px-2 py-2 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-ink bg-paper/95 px-2 py-2 backdrop-blur md:hidden"
       >
         <div className="mx-auto flex max-w-md items-center justify-around gap-1">
-          {NAV_ITEMS.map((item) => {
+          {primaryMobileItems.map((item) => {
             const isActive =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
 
@@ -305,9 +403,13 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
 
           <button
             type="button"
-            onClick={handleLogout}
-            disabled={signingOut}
-            className="flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-ink-muted transition hover:bg-cream hover:text-rust disabled:opacity-60"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            className={`flex flex-1 flex-col items-center gap-1 rounded-xl border py-1.5 text-[11px] font-medium transition ${
+              mobileMenuOpen || isMoreActive
+                ? "border-ink bg-ink text-cream"
+                : "border-transparent text-ink-muted hover:bg-cream hover:text-ink"
+            }`}
           >
             <svg
               viewBox="0 0 24 24"
@@ -318,11 +420,11 @@ export default function Navbar({ user, initialAlertCount = 0 }) {
               strokeLinejoin="round"
               className="h-5 w-5"
             >
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" y1="12" x2="9" y2="12" />
+              <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="19" cy="12" r="1.5" fill="currentColor" />
             </svg>
-            <span>{signingOut ? "..." : "Exit"}</span>
+            <span>More</span>
           </button>
         </div>
       </nav>

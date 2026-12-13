@@ -86,6 +86,37 @@ export function extractAlternatives(cleanName) {
 }
 
 /**
+ * Returns capitalized clickable choice labels when an ingredient name contains
+ * an "or" choice (e.g. "Milk or cream" -> ["Milk", "Cream"]).
+ * Returns [] for single ingredients.
+ */
+export function getOrChoiceOptions(name) {
+  const raw = String(name || "").trim();
+  if (!/\bor\b/i.test(raw)) return [];
+
+  const parts = raw
+    .split(/\s*,\s*|\s+or\s+/i)
+    .map((p) =>
+      p
+        .replace(/^or\s+/i, "")
+        .replace(/^(?:other|any other|similar)\s+/i, "")
+        .trim()
+    )
+    .filter((p) => p.length >= 2);
+
+  const unique = [];
+  const seen = new Set();
+  for (const part of parts) {
+    const key = part.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(capitalizeFirst(part));
+  }
+
+  return unique.length > 1 ? unique : [];
+}
+
+/**
  * Classifies a single fetched Wikibooks ingredient line into:
  * - "pantry_staple" (salt, pepper, water)
  * - "optional" (under an optional/topping/flavoring subheading OR explicitly marked optional/garnish/to serve)

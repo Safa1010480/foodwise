@@ -26,3 +26,6 @@ Thumbs.db
 
 # Vercel local link
 .vercel
+
+# Local 20-photo AI accuracy test images
+/scripts/test-photos/

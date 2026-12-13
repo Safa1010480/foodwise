@@ -16,6 +16,7 @@ import {
   TeacupDoodle,
   VintageCameraDoodle,
   WallCalendarDoodle,
+  WasteJournalDoodle,
 } from "@/components/KitchenDoodles";
 
 export default function KitchenDashboard({ user, previewItems, counts }) {
@@ -361,60 +362,78 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
           </div>
         </div>
 
-        {/* Lower Countertop: Recipes, AI Photo Scanner & Scan History Logbook */}
-        <div className="mt-6 grid grid-cols-1 gap-4 border-t-2 border-ink/75 pt-6 sm:grid-cols-3">
+        {/* Lower Countertop: Recipes, AI Photo Scanner, Scan History & Waste Ledger */}
+        <div className="mt-6 grid grid-cols-1 gap-4 border-t-2 border-ink/75 pt-6 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             href="/recipes"
-            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-5"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-lg font-semibold text-rust">
+              <span className="font-hand text-base font-semibold text-rust">
                 Recipe Book
               </span>
-              <h2 className="font-serif text-xl font-medium text-ink">
+              <h2 className="font-serif text-lg font-medium text-ink">
                 Cook What&apos;s Fresh
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Ranked meals &amp; AI swaps from your shelf →
+                Ranked meals &amp; swaps →
               </p>
             </div>
-            <RecipeBookDoodle className="h-16 w-16 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
+            <RecipeBookDoodle className="h-14 w-14 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
           </Link>
 
           <Link
             href="/scan"
-            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-5"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-lg font-semibold text-rust">
-                AI Food Scanner
+              <span className="font-hand text-base font-semibold text-rust">
+                AI Scanner
               </span>
-              <h2 className="font-serif text-xl font-medium text-ink">
-                Scan Grocery Photo
+              <h2 className="font-serif text-lg font-medium text-ink">
+                Scan Photo
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Snap groceries &amp; confirm expiry dates →
+                Snap &amp; confirm dates →
               </p>
             </div>
-            <VintageCameraDoodle className="h-16 w-16 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
+            <VintageCameraDoodle className="h-14 w-14 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
           </Link>
 
           <Link
             href="/scan/history"
-            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-5"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-lg font-semibold text-sage">
+              <span className="font-hand text-base font-semibold text-sage">
                 Scan Logbook
               </span>
-              <h2 className="font-serif text-xl font-medium text-ink">
+              <h2 className="font-serif text-lg font-medium text-ink">
                 Past Scans
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Review past photos &amp; rate accuracy →
+                Review &amp; rate accuracy →
               </p>
             </div>
-            <ScanLogbookDoodle className="h-16 w-16 shrink-0 transition-transform duration-300 group-hover:rotate-3" />
+            <ScanLogbookDoodle className="h-14 w-14 shrink-0 transition-transform duration-300 group-hover:rotate-3" />
+          </Link>
+
+          <Link
+            href="/waste"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-4"
+          >
+            <div>
+              <span className="font-hand text-base font-semibold text-sage">
+                Kitchen Ledger
+              </span>
+              <h2 className="font-serif text-lg font-medium text-ink">
+                Waste Stats
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted">
+                Used vs. wasted trends →
+              </p>
+            </div>
+            <WasteJournalDoodle className="h-14 w-14 shrink-0 transition-transform duration-300 group-hover:rotate-3" />
           </Link>
         </div>
       </section>

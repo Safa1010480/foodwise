@@ -70,8 +70,8 @@ test("French Toast scores 100% when user has eggs, milk, bread, and oil (ignorin
     recipes: [recipe],
     inventoryItems: [
       { id: "1", name: "Eggs", expiryDate: "2026-12-18" },
-      { id: "2", name: "Milk", expiryDate: "2026-12-14" }, // expiring tomorrow
-      { id: "3", name: "Bread", expiryDate: "2026-12-16" },
+      { id: "2", name: "Milk", expiryDate: "2026-12-14" }, // expiring tomorrow (urgent)
+      { id: "3", name: "Bread", expiryDate: "2026-12-20" }, // fresh (7 days left)
       { id: "4", name: "Cooking oil", expiryDate: "2027-03-01" },
     ],
     preferences: { dietary: "halal", allergies: [], dislikedIngredients: [] },

@@ -3,20 +3,26 @@
 import { useRef, useState } from "react";
 import { INVENTORY_CATEGORIES, INVENTORY_UNITS } from "@/lib/validators";
 import { addDaysToDateString, getTodayInPakistan } from "@/lib/dates";
+import { getOrChoiceOptions } from "@/lib/ingredientParser";
 
 export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
   const defaultExpiry = addDaysToDateString(getTodayInPakistan(), 3);
   const submitLockRef = useRef(false);
 
   const [rows, setRows] = useState(() =>
-    boughtItems.map((item) => ({
-      shoppingItemId: item.id,
-      name: item.name,
-      quantity: String(item.quantity || 1),
-      unit: item.unit || "pcs",
-      category: item.category || "Other",
-      expiryDate: defaultExpiry,
-    }))
+    boughtItems.map((item) => {
+      const choices = getOrChoiceOptions(item.name);
+      return {
+        shoppingItemId: item.id,
+        originalName: item.name,
+        choices,
+        name: choices.length > 0 ? choices[0] : item.name,
+        quantity: String(item.quantity || 1),
+        unit: item.unit || "pcs",
+        category: item.category || "Other",
+        expiryDate: defaultExpiry,
+      };
+    })
   );
 
   const [moving, setMoving] = useState(false);
@@ -42,6 +48,7 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
       const payload = {
         items: rows.map((row) => ({
           shoppingItemId: row.shoppingItemId,
+          name: row.name.trim(),
           quantity: Number(row.quantity),
           unit: row.unit,
           category: row.category,
@@ -117,9 +124,37 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
                 key={row.shoppingItemId}
                 className="sketch-card-light space-y-2.5 rounded-2xl p-4"
               >
-                <p className="font-serif text-base font-medium text-ink">
-                  {row.name}
-                </p>
+                <div className="space-y-2">
+                  <p className="font-serif text-base font-medium text-ink">
+                    {row.name}
+                  </p>
+
+                  {row.choices.length > 0 && (
+                    <div className="rounded-xl border border-dashed border-ink/35 bg-paper p-2.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-rust">
+                        Which one did you buy? ({row.originalName})
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {row.choices.map((choice) => (
+                          <button
+                            key={choice}
+                            type="button"
+                            onClick={() =>
+                              updateRow(row.shoppingItemId, { name: choice })
+                            }
+                            className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                              row.name === choice
+                                ? "border-ink bg-rust text-cream"
+                                : "border-ink/35 bg-cream text-ink hover:border-ink"
+                            }`}
+                          >
+                            {choice}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   <div>

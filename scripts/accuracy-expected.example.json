@@ -1,0 +1,13 @@
+{
+  "instructions": "Copy this file to scripts/accuracy-expected.json, place your 20 grocery photos inside scripts/test-photos/, and list the expected food item names for each photo. Then run: npm.cmd run test:accuracy",
+  "photos": [
+    {
+      "file": "photo-01.jpg",
+      "expectedItems": ["tomatoes", "onions", "eggs"]
+    },
+    {
+      "file": "photo-02.jpg",
+      "expectedItems": ["milk", "bread"]
+    }
+  ]
+}

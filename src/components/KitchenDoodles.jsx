@@ -641,6 +641,77 @@ export function RecipeBookDoodle({ className = "w-20 h-20" }) {
   );
 }
 
+export function WasteJournalDoodle({ className = "w-20 h-20" }) {
+  return (
+    <svg
+      viewBox="0 0 88 88"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Clipboard / journal frame */}
+      <rect
+        x="18"
+        y="18"
+        width="52"
+        height="56"
+        rx="5"
+        fill="#FAF6EE"
+        stroke="#1C1A17"
+        strokeWidth="1.9"
+      />
+      {/* Top clip */}
+      <rect
+        x="33"
+        y="12"
+        width="22"
+        height="10"
+        rx="3"
+        fill="#F3DFD5"
+        stroke="#1C1A17"
+        strokeWidth="1.7"
+      />
+      {/* Hand-drawn bar chart */}
+      <path
+        d="M27 62h34"
+        stroke="#1C1A17"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <rect
+        x="30"
+        y="46"
+        width="7"
+        height="16"
+        rx="1.5"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="41"
+        y="36"
+        width="7"
+        height="26"
+        rx="1.5"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="52"
+        y="50"
+        width="7"
+        height="12"
+        rx="1.5"
+        fill="#F3DFD5"
+        stroke="#B8532A"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
 // Category-specific small vintage food doodle for inventory cards
 export function FoodCategoryDoodle({ category, className = "w-9 h-9" }) {
   switch (category) {
