@@ -1,16 +1,16 @@
 export default function ExpiryBadge({ status, label }) {
   const styles = {
     expired: {
-      wrapper: "bg-terracotta/12 text-terracotta border-terracotta/25",
-      dot: "bg-terracotta",
+      wrapper: "bg-rust-soft text-rust-dark border-rust",
+      dot: "bg-rust-dark",
     },
     expiring_soon: {
-      wrapper: "bg-amber-warn/15 text-amber-warn border-amber-warn/30",
-      dot: "bg-amber-warn",
+      wrapper: "bg-cream text-rust border-rust/70",
+      dot: "bg-rust",
     },
     fresh: {
-      wrapper: "bg-sage-soft/75 text-forest-dark border-sage/30",
-      dot: "bg-forest-light",
+      wrapper: "bg-sage-soft text-ink border-sage",
+      dot: "bg-sage",
     },
   };
 
@@ -18,7 +18,7 @@ export default function ExpiryBadge({ status, label }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${theme.wrapper}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${theme.wrapper}`}
     >
       <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
       {label}

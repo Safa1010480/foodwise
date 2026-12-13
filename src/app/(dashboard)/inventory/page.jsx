@@ -3,14 +3,17 @@ import { getCurrentUser } from "@/lib/auth";
 import InventoryClient from "@/components/InventoryClient";
 
 export const metadata = {
-  title: "Kitchen Inventory — FoodWise",
+  title: "Kitchen Shelves — FoodWise",
 };
 
-export default async function InventoryPage() {
+export default async function InventoryPage({ searchParams }) {
   const user = await getCurrentUser();
   if (!user) {
-    redirect("/login");
+    redirect("/login?next=/inventory");
   }
 
-  return <InventoryClient />;
+  const params = await searchParams;
+  const initialOpenAdd = params?.add === "1";
+
+  return <InventoryClient initialOpenAdd={initialOpenAdd} />;
 }

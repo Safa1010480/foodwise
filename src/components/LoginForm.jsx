@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function LoginForm({ nextPath = "/inventory" }) {
+export default function LoginForm({ nextPath = "/kitchen" }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -55,7 +55,7 @@ export default function LoginForm({ nextPath = "/inventory" }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@university.edu"
-          className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-ivory px-4 py-3 text-sm text-ink outline-none transition focus:border-forest focus:bg-white"
+          className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/55 bg-cream px-4 py-3 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
         />
       </div>
 
@@ -74,14 +74,14 @@ export default function LoginForm({ nextPath = "/inventory" }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter your password"
-          className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-ivory px-4 py-3 text-sm text-ink outline-none transition focus:border-forest focus:bg-white"
+          className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/55 bg-cream px-4 py-3 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
         />
       </div>
 
       {error && (
         <div
           role="alert"
-          className="rounded-2xl border border-terracotta/40 bg-ivory-warm px-4 py-3 text-sm text-terracotta"
+          className="rounded-xl border border-rust bg-rust-soft px-4 py-3 text-sm text-rust-dark"
         >
           {error}
         </div>
@@ -90,16 +90,16 @@ export default function LoginForm({ nextPath = "/inventory" }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-full bg-forest px-5 py-3 text-sm font-medium text-ivory shadow-sm transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="sketch-pill sketch-interactive w-full rounded-full bg-rust px-5 py-3 text-sm font-semibold text-cream transition hover:bg-rust-dark disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {loading ? "Signing in..." : "Sign in"}
+        {loading ? "Opening kitchen..." : "Sign in"}
       </button>
 
       <p className="pt-2 text-center text-sm text-ink-muted">
         New to FoodWise?{" "}
         <Link
           href="/register"
-          className="font-semibold text-forest underline-offset-4 hover:underline"
+          className="font-semibold text-rust underline-offset-4 hover:underline"
         >
           Create an account
         </Link>

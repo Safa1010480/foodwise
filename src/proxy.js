@@ -4,6 +4,7 @@ import { jwtVerify } from "jose";
 const SESSION_COOKIE_NAME = "foodwise_session";
 
 const PROTECTED_PREFIXES = [
+  "/kitchen",
   "/inventory",
   "/scan",
   "/alerts",
@@ -48,7 +49,7 @@ export async function proxy(request) {
   }
 
   if (isAuthPage && isAuthenticated) {
-    return NextResponse.redirect(new URL("/inventory", request.url));
+    return NextResponse.redirect(new URL("/kitchen", request.url));
   }
 
   return NextResponse.next();
@@ -56,6 +57,7 @@ export async function proxy(request) {
 
 export const config = {
   matcher: [
+    "/kitchen/:path*",
     "/inventory/:path*",
     "/scan/:path*",
     "/alerts/:path*",

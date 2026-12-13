@@ -1,32 +1,256 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand Palette: Forest Green, Sage & Ivory */
-  --color-forest: #1b4332;
-  --color-forest-light: #2d6a4f;
-  --color-forest-dark: #102a1f;
+  /* Vintage Illustrated Kitchen Palette */
+  --color-cream: #faf6ee;
+  --color-paper: #f4efe4;
+  --color-paper-deep: #ebe3d3;
 
-  --color-sage: #74967e;
-  --color-sage-soft: #dce5dc;
-  --color-sage-muted: #ebf0ea;
+  --color-ink: #1c1a17;
+  --color-ink-muted: #5a5348;
 
-  --color-ivory: #faf8f3;
-  --color-ivory-warm: #f2ede2;
+  --color-rust: #b8532a;
+  --color-rust-dark: #943f1d;
+  --color-rust-soft: #f3dfd5;
 
-  /* Neutrals & Status Accents */
-  --color-ink: #1e2722;
-  --color-ink-muted: #526158;
-  --color-amber-warn: #c47d1a;
-  --color-terracotta: #b84a39;
+  --color-sage: #6f876d;
+  --color-sage-soft: #dce5d7;
+  --color-sage-muted: #edf1e9;
+
+  /* Harmonized compatibility tokens for existing components */
+  --color-ivory: #faf6ee;
+  --color-ivory-warm: #f4efe4;
+  --color-forest: #1c1a17;
+  --color-forest-light: #35302a;
+  --color-forest-dark: #1c1a17;
+  --color-amber-warn: #b8532a;
+  --color-terracotta: #a63d28;
 
   /* Typography */
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), cursive, serif;
 }
 
 body {
-  background-color: var(--color-ivory);
+  background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(
+    rgba(28, 26, 23, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* Hand-drawn vintage cookbook card & button surfaces */
+.sketch-card {
+  background-color: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 rgba(28, 26, 23, 0.14);
+}
+
+.sketch-card-light {
+  background-color: #fffdf8;
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 rgba(28, 26, 23, 0.12);
+}
+
+.sketch-pill {
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 2px 2px 0 rgba(28, 26, 23, 0.12);
+}
+
+.sketch-interactive {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.sketch-interactive:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0 rgba(28, 26, 23, 0.2);
+}
+
+/* Entrance double doors (3D swing outward) */
+.door-stage {
+  perspective: 1300px;
+}
+
+.kitchen-door-left {
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+.kitchen-door-right {
+  transform-origin: right center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+.doors-open .kitchen-door-left {
+  transform: rotateY(-116deg);
+}
+
+.doors-open .kitchen-door-right {
+  transform: rotateY(116deg);
+}
+
+/* Cinematic camera push-in when walking through the open doors */
+.entrance-camera {
+  transform-origin: center 44%;
+  transition: transform 0.78s cubic-bezier(0.32, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.camera-push-in .entrance-camera {
+  transform: scale(2.35) translateY(-1.5%);
+}
+
+/* Subtle warm vintage light blooming from inside the open kitchen */
+.warm-kitchen-glow {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(246, 221, 182, 0.85) 0%,
+    rgba(243, 223, 213, 0.45) 42%,
+    rgba(250, 246, 238, 0) 76%
+  );
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.65s ease-out, transform 0.75s ease-out;
+}
+
+.doors-open .warm-kitchen-glow {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* Small B&W doodles gently appearing around the open doorway */
+.opening-doodle {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.5s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doors-open .opening-doodle {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Warm cream storybook veil between entrance and kitchen */
+.cream-curtain {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s ease-in-out;
+}
+
+.cream-curtain-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Smooth reveal of /kitchen after stepping through the doors */
+@keyframes kitchenRevealVeil {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kitchenRoomSettle {
+  0% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-kitchen-veil {
+  animation: kitchenRevealVeil 0.55s ease-out forwards;
+}
+
+.animate-kitchen-settle {
+  animation: kitchenRoomSettle 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Vintage refrigerator door swing */
+.fridge-stage {
+  perspective: 1400px;
+}
+
+.fridge-door {
+  transform-origin: left center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  backface-visibility: hidden;
+}
+
+.fridge-open .fridge-door {
+  transform: rotateY(-110deg);
+}
+
+/* Cabinet drawer slide-out on hover */
+.drawer-slide {
+  transition: transform 0.25s ease;
+}
+
+.group:hover .drawer-slide,
+.group:focus-visible .drawer-slide {
+  transform: translateY(3px);
+}
+
+/* Gentle storybook fade & float */
+@keyframes doodleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-doodle-in {
+  animation: doodleFadeIn 0.55s ease-out both;
+}
+
+.animate-sway {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-door-left,
+  .kitchen-door-right,
+  .entrance-camera,
+  .warm-kitchen-glow,
+  .opening-doodle,
+  .cream-curtain,
+  .fridge-door,
+  .drawer-slide,
+  .sketch-interactive {
+    transition: none !important;
+  }
+
+  .animate-doodle-in,
+  .animate-sway,
+  .animate-kitchen-veil,
+  .animate-kitchen-settle {
+    animation: none !important;
+  }
 }

@@ -1,4 +1,4 @@
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -13,16 +13,26 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata = {
-  title: "FoodWise — Smart Hostel Kitchen",
+  title: "FoodWise — Step Inside Your Little Kitchen",
   description:
-    "Track groceries, catch expiring food early, and cook budget-friendly hostel meals with less waste.",
+    "Your illustrated hostel kitchen for tracking groceries, catching expiring food early, and reducing food waste.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${plusJakarta.variable}`}>
-      <body className="min-h-screen bg-ivory text-ink antialiased selection:bg-sage-soft selection:text-forest-dark">
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${plusJakarta.variable} ${caveat.variable}`}
+    >
+      <body className="min-h-screen bg-cream text-ink antialiased selection:bg-rust-soft selection:text-ink">
         {children}
       </body>
     </html>

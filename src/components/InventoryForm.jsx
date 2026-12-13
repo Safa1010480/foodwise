@@ -49,7 +49,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
         return;
       }
 
-      onSaved(isEditing ? "Item updated." : "Item added to your kitchen.");
+      onSaved(isEditing ? "Item updated on your shelf." : "Item tucked into your kitchen.");
     } catch {
       setError("Network error while saving. Please try again.");
     } finally {
@@ -62,19 +62,19 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="inventory-form-title"
-      className="fixed inset-0 z-40 flex items-end justify-center bg-forest-dark/40 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-40 flex items-end justify-center bg-ink/45 p-0 backdrop-blur-xs sm:items-center sm:p-4"
     >
-      <div className="w-full max-w-lg rounded-t-3xl border border-sage-soft bg-ivory p-6 shadow-xl sm:rounded-3xl">
-        <div className="flex items-start justify-between gap-4">
+      <div className="sketch-card w-full max-w-lg rounded-t-3xl p-6 sm:rounded-3xl">
+        <div className="flex items-start justify-between gap-4 border-b border-dashed border-ink/35 pb-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-              {isEditing ? "Edit Grocery" : "Add Grocery"}
+            <p className="font-hand text-lg font-semibold text-rust">
+              {isEditing ? "Update Shelf Label" : "Stock the Fridge"}
             </p>
             <h2
               id="inventory-form-title"
-              className="mt-1 font-serif text-2xl font-medium text-forest-dark"
+              className="font-serif text-2xl font-medium text-ink"
             >
-              {isEditing ? `Update ${item.name}` : "Add to Kitchen"}
+              {isEditing ? `Edit ${item.name}` : "Add Grocery Item"}
             </h2>
           </div>
 
@@ -82,7 +82,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
             type="button"
             onClick={onClose}
             aria-label="Close form"
-            className="rounded-full border border-sage-soft bg-white px-3 py-1.5 text-sm font-medium text-ink-muted transition hover:bg-sage-muted hover:text-forest-dark"
+            className="rounded-full border border-ink/40 bg-cream px-3 py-1 text-sm font-medium text-ink transition hover:border-ink hover:bg-paper-deep"
           >
             ✕
           </button>
@@ -104,7 +104,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Milk, Tomatoes, Daal Masoor, Eggs"
-              className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-white px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest"
+              className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
             />
           </div>
 
@@ -125,7 +125,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-white px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest"
+                className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
               />
             </div>
 
@@ -140,7 +140,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
                 id="item-unit"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
-                className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-white px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest"
+                className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
               >
                 {INVENTORY_UNITS.map((u) => (
                   <option key={u} value={u}>
@@ -163,7 +163,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
                 id="item-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-white px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest"
+                className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
               >
                 {INVENTORY_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -186,7 +186,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
                 required
                 value={expiryDate}
                 onChange={(e) => setExpiryDate(e.target.value)}
-                className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-white px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest"
+                className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
               />
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
           {error && (
             <div
               role="alert"
-              className="rounded-2xl border border-terracotta/40 bg-ivory-warm px-4 py-3 text-sm text-terracotta"
+              className="rounded-xl border border-rust bg-rust-soft px-4 py-3 text-sm text-rust-dark"
             >
               {error}
             </div>
@@ -205,20 +205,20 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="rounded-full border border-sage-soft bg-white px-5 py-2.5 text-sm font-medium text-forest-dark transition hover:bg-sage-muted disabled:opacity-60"
+              className="rounded-full border border-ink/50 bg-cream px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink hover:bg-paper-deep disabled:opacity-60"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-full bg-forest px-6 py-2.5 text-sm font-medium text-ivory shadow-sm transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-60"
+              className="sketch-pill rounded-full bg-rust px-6 py-2.5 text-sm font-semibold text-cream transition hover:bg-rust-dark disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving
                 ? "Saving..."
                 : isEditing
                   ? "Save Changes"
-                  : "Add Item"}
+                  : "Add to Shelf"}
             </button>
           </div>
         </form>

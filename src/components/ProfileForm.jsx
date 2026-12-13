@@ -107,7 +107,7 @@ export default function ProfileForm({ initialUser }) {
       setDislikedIngredients(data.user.preferences.dislikedIngredients);
       setFeedback({
         type: "success",
-        message: "Food preferences saved. Future recipe suggestions will use these.",
+        message: "Saved in your kitchen notebook.",
       });
       router.refresh();
     } catch {
@@ -122,9 +122,8 @@ export default function ProfileForm({ initialUser }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Account basics */}
-      <section className="rounded-3xl border border-sage-soft bg-white/85 p-5 shadow-sm sm:p-6">
-        <h2 className="font-serif text-lg font-medium text-forest-dark">
+      <section className="sketch-card-light rounded-3xl p-5 sm:p-6">
+        <h2 className="font-serif text-xl font-medium text-ink">
           Account Details
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -143,7 +142,7 @@ export default function ProfileForm({ initialUser }) {
               maxLength={60}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-2xl border border-sage-soft bg-ivory px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest focus:bg-white"
+              className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/55 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
             />
           </div>
 
@@ -159,19 +158,18 @@ export default function ProfileForm({ initialUser }) {
               type="email"
               disabled
               value={initialUser.email}
-              className="mt-1.5 w-full cursor-not-allowed rounded-2xl border border-sage-soft/70 bg-ivory-warm px-4 py-2.5 text-sm text-ink-muted"
+              className="mt-1.5 w-full cursor-not-allowed rounded-xl border border-ink/25 bg-paper px-4 py-2.5 text-sm text-ink-muted"
             />
           </div>
         </div>
       </section>
 
-      {/* Diet & Spice */}
-      <section className="rounded-3xl border border-sage-soft bg-white/85 p-5 shadow-sm sm:p-6">
-        <h2 className="font-serif text-lg font-medium text-forest-dark">
+      <section className="sketch-card-light rounded-3xl p-5 sm:p-6">
+        <h2 className="font-serif text-xl font-medium text-ink">
           Food Preferences
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
-          These guide your recipe rankings and AI substitutions in Stage 6.
+          Notes for your hostel cooking style and future recipe suggestions.
         </p>
 
         <div className="mt-5">
@@ -186,10 +184,10 @@ export default function ProfileForm({ initialUser }) {
                   key={choice.value}
                   type="button"
                   onClick={() => setDietary(choice.value)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
                     selected
-                      ? "bg-forest text-ivory shadow-sm"
-                      : "border border-sage-soft bg-ivory text-forest-dark hover:bg-sage-muted"
+                      ? "border-ink bg-rust text-cream"
+                      : "border-ink/40 bg-cream text-ink hover:border-ink hover:bg-paper"
                   }`}
                 >
                   {choice.label}
@@ -211,10 +209,10 @@ export default function ProfileForm({ initialUser }) {
                   key={choice.value}
                   type="button"
                   onClick={() => setSpiceLevel(choice.value)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
                     selected
-                      ? "bg-forest text-ivory shadow-sm"
-                      : "border border-sage-soft bg-ivory text-forest-dark hover:bg-sage-muted"
+                      ? "border-ink bg-rust text-cream"
+                      : "border-ink/40 bg-cream text-ink hover:border-ink hover:bg-paper"
                   }`}
                 >
                   {choice.label}
@@ -236,10 +234,10 @@ export default function ProfileForm({ initialUser }) {
                   key={choice.value}
                   type="button"
                   onClick={() => toggleEquipment(choice.value)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
                     selected
-                      ? "bg-forest-light text-ivory shadow-sm"
-                      : "border border-sage-soft bg-ivory text-ink-muted hover:bg-sage-muted hover:text-forest-dark"
+                      ? "border-ink bg-sage-soft text-ink"
+                      : "border-ink/35 bg-cream text-ink-muted hover:border-ink hover:text-ink"
                   }`}
                 >
                   {choice.label}
@@ -250,13 +248,11 @@ export default function ProfileForm({ initialUser }) {
         </div>
       </section>
 
-      {/* Allergies & Dislikes */}
-      <section className="rounded-3xl border border-sage-soft bg-white/85 p-5 shadow-sm sm:p-6">
-        <h2 className="font-serif text-lg font-medium text-forest-dark">
+      <section className="sketch-card-light rounded-3xl p-5 sm:p-6">
+        <h2 className="font-serif text-xl font-medium text-ink">
           Allergies & Disliked Ingredients
         </h2>
 
-        {/* Allergies */}
         <div className="mt-4">
           <label
             htmlFor="allergy-input"
@@ -277,14 +273,14 @@ export default function ProfileForm({ initialUser }) {
                 }
               }}
               placeholder="Type an allergy and press Add"
-              className="flex-1 rounded-2xl border border-sage-soft bg-ivory px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest focus:bg-white"
+              className="flex-1 rounded-xl border-[1.5px] border-ink/55 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
             />
             <button
               type="button"
               onClick={() =>
                 addTag(allergyInput, allergies, setAllergies, setAllergyInput)
               }
-              className="rounded-2xl border border-sage-soft bg-sage-muted px-4 py-2.5 text-sm font-medium text-forest-dark transition hover:bg-sage-soft"
+              className="rounded-xl border-[1.5px] border-ink bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-paper-deep"
             >
               Add
             </button>
@@ -294,14 +290,14 @@ export default function ProfileForm({ initialUser }) {
               {allergies.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ivory-warm px-3 py-1 text-xs font-medium text-terracotta"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-rust bg-rust-soft px-3 py-1 text-xs font-medium text-rust-dark"
                 >
                   {item}
                   <button
                     type="button"
                     onClick={() => removeTag(item, allergies, setAllergies)}
                     aria-label={`Remove ${item}`}
-                    className="ml-0.5 rounded-full px-1 hover:bg-terracotta/15"
+                    className="ml-0.5 rounded-full px-1 hover:bg-rust/15"
                   >
                     ×
                   </button>
@@ -311,7 +307,6 @@ export default function ProfileForm({ initialUser }) {
           )}
         </div>
 
-        {/* Disliked ingredients */}
         <div className="mt-6">
           <label
             htmlFor="dislike-input"
@@ -337,7 +332,7 @@ export default function ProfileForm({ initialUser }) {
                 }
               }}
               placeholder="Type an ingredient and press Add"
-              className="flex-1 rounded-2xl border border-sage-soft bg-ivory px-4 py-2.5 text-sm text-ink outline-none transition focus:border-forest focus:bg-white"
+              className="flex-1 rounded-xl border-[1.5px] border-ink/55 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
             />
             <button
               type="button"
@@ -349,7 +344,7 @@ export default function ProfileForm({ initialUser }) {
                   setDislikeInput
                 )
               }
-              className="rounded-2xl border border-sage-soft bg-sage-muted px-4 py-2.5 text-sm font-medium text-forest-dark transition hover:bg-sage-soft"
+              className="rounded-xl border-[1.5px] border-ink bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-paper-deep"
             >
               Add
             </button>
@@ -359,7 +354,7 @@ export default function ProfileForm({ initialUser }) {
               {dislikedIngredients.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-sage-muted px-3 py-1 text-xs font-medium text-forest-dark"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/40 bg-sage-muted px-3 py-1 text-xs font-medium text-ink"
                 >
                   {item}
                   <button
@@ -386,10 +381,10 @@ export default function ProfileForm({ initialUser }) {
       {feedback.message && (
         <div
           role="status"
-          className={`rounded-2xl border px-4 py-3 text-sm ${
+          className={`rounded-2xl border-[1.5px] px-4 py-3 text-sm ${
             feedback.type === "success"
-              ? "border-sage bg-sage-muted text-forest-dark"
-              : "border-terracotta/40 bg-ivory-warm text-terracotta"
+              ? "border-sage bg-sage-muted text-ink"
+              : "border-rust bg-rust-soft text-rust-dark"
           }`}
         >
           {feedback.message}
@@ -400,7 +395,7 @@ export default function ProfileForm({ initialUser }) {
         <button
           type="submit"
           disabled={saving}
-          className="w-full rounded-full bg-forest px-6 py-3 text-sm font-medium text-ivory shadow-sm transition hover:bg-forest-light disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="sketch-pill sketch-interactive w-full rounded-full bg-rust px-6 py-3 text-sm font-semibold text-cream transition hover:bg-rust-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {saving ? "Saving..." : "Save Preferences"}
         </button>
