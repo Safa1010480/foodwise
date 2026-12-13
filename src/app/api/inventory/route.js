@@ -9,7 +9,11 @@ import {
   inventoryBatchSchema,
   inventoryItemSchema,
 } from "@/lib/validators";
-import { resolveStorage, suggestStorageFromCategory } from "@/lib/storage";
+import {
+  analyzeProductPlacement,
+  resolveStorage,
+  suggestStorageFromCategory,
+} from "@/lib/storage";
 import {
   getExpiryStatus,
   getTodayInPakistan,
@@ -168,17 +172,30 @@ export async function POST(request) {
     await dbConnect();
     const todayStr = getTodayInPakistan();
 
-    const docsToInsert = itemsToCreate.map((item) => ({
-      userId: user.id,
-      name: item.name,
-      normalizedName: item.name.toLowerCase(),
-      quantity: item.quantity,
-      unit: item.unit,
-      category: item.category,
-      storage: item.storage || suggestStorageFromCategory(item.category),
-      expiryDate: parseDateOnlyToUtcNoon(item.expiryDate),
-      isExpiryEstimated: Boolean(item.isExpiryEstimated),
-    }));
+    const docsToInsert = itemsToCreate.map((item) => {
+      const analyzed = analyzeProductPlacement(item.name, item.category);
+      const category =
+        item.category && item.category !== "Other"
+          ? item.category
+          : analyzed.category;
+      const storage =
+        item.storage ||
+        (analyzed.matched
+          ? analyzed.storage
+          : suggestStorageFromCategory(category));
+
+      return {
+        userId: user.id,
+        name: item.name,
+        normalizedName: item.name.toLowerCase(),
+        quantity: item.quantity,
+        unit: item.unit,
+        category,
+        storage,
+        expiryDate: parseDateOnlyToUtcNoon(item.expiryDate),
+        isExpiryEstimated: Boolean(item.isExpiryEstimated),
+      };
+    });
 
     const created = await InventoryItem.insertMany(docsToInsert);
     const serialized = created.map((doc) => serializeItem(doc, todayStr));

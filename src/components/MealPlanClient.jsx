@@ -362,7 +362,7 @@ export default function MealPlanClient() {
         </div>
       )}
 
-      {/* 7-Day Meal Grid */}
+      {/* 7-Day Corkboard Menu */}
       {loading ? (
         <div aria-label="Loading weekly meal plan" className="space-y-3">
           {[1, 2, 3].map((n) => (
@@ -373,127 +373,144 @@ export default function MealPlanClient() {
           ))}
         </div>
       ) : (
-        <div className="space-y-3">
-          {days.map((day) => {
-            const isToday = day.dateStr === todayInPakistan;
+        <section
+          aria-label="Weekly menu corkboard"
+          className="corkboard-frame rounded-3xl p-4 sm:p-6"
+        >
+          <div className="mb-4 flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 rounded-full border border-ink bg-cream px-3 py-1 font-hand text-base font-semibold text-ink shadow-xs">
+              <span className="h-2.5 w-2.5 rounded-full border border-ink bg-rust" />
+              Weekly Menu Board
+            </span>
+          </div>
 
-            return (
-              <section
-                key={day.key}
-                className={`rounded-3xl border-[1.5px] p-4 ${
-                  isToday
-                    ? "border-rust bg-cream shadow-[3px_3px_0_rgba(184,83,42,0.18)]"
-                    : "border-ink bg-paper/80 shadow-[2px_2px_0_rgba(28,26,23,0.1)]"
-                }`}
-              >
-                <div className="mb-3 flex items-center justify-between border-b border-dashed border-ink/30 pb-2">
-                  <div className="flex items-center gap-2">
-                    <h2 className="font-serif text-lg font-medium text-ink">
-                      {day.fullLabel}
-                    </h2>
-                    <span className="text-xs text-ink-muted">
-                      {day.shortDate}
-                    </span>
+          <div className="space-y-3.5">
+            {days.map((day, dayIdx) => {
+              const isToday = day.dateStr === todayInPakistan;
+              const pinColor = dayIdx % 2 === 0 ? "bg-rust" : "bg-sage";
+
+              return (
+                <section
+                  key={day.key}
+                  className={`cork-note relative rounded-2xl p-4 pt-5 ${
+                    isToday ? "ring-2 ring-rust ring-offset-2 ring-offset-[#D6B88E]" : ""
+                  }`}
+                >
+                  {/* Decorative push-pin */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-1/2 top-2 h-3 w-3 -translate-x-1/2 rounded-full border border-ink shadow-xs ${pinColor}`}
+                  />
+
+                  <div className="mb-3 flex items-center justify-between border-b border-dashed border-ink/30 pb-2">
+                    <div className="flex items-center gap-2">
+                      <h2 className="font-serif text-lg font-medium text-ink">
+                        {day.fullLabel}
+                      </h2>
+                      <span className="text-xs text-ink-muted">
+                        {day.shortDate}
+                      </span>
+                    </div>
+                    {isToday && (
+                      <span className="rounded-full border border-rust bg-rust-soft px-2.5 py-0.5 text-[11px] font-semibold text-rust-dark">
+                        Today
+                      </span>
+                    )}
                   </div>
-                  {isToday && (
-                    <span className="rounded-full border border-rust bg-rust-soft px-2.5 py-0.5 text-[11px] font-semibold text-rust-dark">
-                      Today
-                    </span>
-                  )}
-                </div>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  {SLOTS.map((slot) => {
-                    const entry = findEntry(day.key, slot.key);
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    {SLOTS.map((slot) => {
+                      const entry = findEntry(day.key, slot.key);
 
-                    return (
-                      <div
-                        key={slot.key}
-                        className="flex flex-col justify-between rounded-2xl border border-ink/25 bg-cream p-3"
-                      >
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
-                          {slot.label}
-                        </span>
+                      return (
+                        <div
+                          key={slot.key}
+                          className="flex flex-col justify-between rounded-xl border border-ink/25 bg-paper/75 p-3"
+                        >
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+                            {slot.label}
+                          </span>
 
-                        {entry ? (
-                          <div className="mt-2 flex items-start justify-between gap-2">
-                            <div className="min-w-0">
-                              <p
-                                className={`truncate font-serif text-sm font-medium ${
-                                  entry.entryType === "skip"
-                                    ? "italic text-ink-muted"
-                                    : "text-ink"
-                                }`}
-                              >
-                                {entry.recipeTitle}
-                              </p>
-                              {entry.entryType === "leftovers" ? (
-                                <span className="mt-1 inline-block rounded-full border border-sage bg-sage-soft px-2 py-0.5 text-[10px] font-semibold text-ink">
-                                  Leftovers / Repeat
-                                </span>
-                              ) : entry.entryType === "skip" ? (
-                                <span className="mt-1 inline-block rounded-full border border-ink/25 bg-paper px-2 py-0.5 text-[10px] font-medium text-ink-muted">
-                                  No cooking
-                                </span>
-                              ) : (
-                                entry.cuisine && (
-                                  <span className="mt-1 inline-block rounded-full border border-ink/25 bg-paper px-2 py-0.5 text-[10px] font-medium text-ink-muted">
-                                    {entry.cuisine}
+                          {entry ? (
+                            <div className="mt-2 flex items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <p
+                                  className={`truncate font-serif text-sm font-medium ${
+                                    entry.entryType === "skip"
+                                      ? "italic text-ink-muted"
+                                      : "text-ink"
+                                  }`}
+                                >
+                                  {entry.recipeTitle}
+                                </p>
+                                {entry.entryType === "leftovers" ? (
+                                  <span className="mt-1 inline-block rounded-full border border-sage bg-sage-soft px-2 py-0.5 text-[10px] font-semibold text-ink">
+                                    Leftovers / Repeat
                                   </span>
-                                )
-                              )}
-                            </div>
+                                ) : entry.entryType === "skip" ? (
+                                  <span className="mt-1 inline-block rounded-full border border-ink/25 bg-cream px-2 py-0.5 text-[10px] font-medium text-ink-muted">
+                                    No cooking
+                                  </span>
+                                ) : (
+                                  entry.cuisine && (
+                                    <span className="mt-1 inline-block rounded-full border border-ink/25 bg-cream px-2 py-0.5 text-[10px] font-medium text-ink-muted">
+                                      {entry.cuisine}
+                                    </span>
+                                  )
+                                )}
+                              </div>
 
-                            <div className="flex shrink-0 items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setPickingSlot({
-                                    day: day.key,
-                                    dayLabel: day.fullLabel,
-                                    slot: slot.key,
-                                    slotLabel: slot.label,
-                                  })
-                                }
-                                title="Swap meal"
-                                className="rounded-full border border-ink/30 bg-paper px-2 py-0.5 text-[11px] font-medium text-ink hover:border-ink"
-                              >
-                                Swap
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveEntry(entry.id)}
-                                aria-label={`Remove ${entry.recipeTitle}`}
-                                className="rounded-full border border-ink/25 bg-cream px-2 py-0.5 text-xs text-ink-muted hover:border-rust hover:text-rust"
-                              >
-                                ×
-                              </button>
+                              <div className="flex shrink-0 items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPickingSlot({
+                                      day: day.key,
+                                      dayLabel: day.fullLabel,
+                                      slot: slot.key,
+                                      slotLabel: slot.label,
+                                    })
+                                  }
+                                  title="Swap meal"
+                                  className="rounded-full border border-ink/30 bg-cream px-2 py-0.5 text-[11px] font-medium text-ink hover:border-ink"
+                                >
+                                  Swap
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveEntry(entry.id)}
+                                  aria-label={`Remove ${entry.recipeTitle}`}
+                                  className="rounded-full border border-ink/25 bg-cream px-2 py-0.5 text-xs text-ink-muted hover:border-rust hover:text-rust"
+                                >
+                                  ×
+                                </button>
+                              </div>
                             </div>
-                          </div>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setPickingSlot({
-                                day: day.key,
-                                dayLabel: day.fullLabel,
-                                slot: slot.key,
-                                slotLabel: slot.label,
-                              })
-                            }
-                            className="mt-2 rounded-xl border border-dashed border-ink/40 bg-paper/60 px-3 py-2 text-xs font-medium text-ink-muted transition hover:border-ink hover:bg-paper hover:text-ink"
-                          >
-                            + Add meal
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPickingSlot({
+                                  day: day.key,
+                                  dayLabel: day.fullLabel,
+                                  slot: slot.key,
+                                  slotLabel: slot.label,
+                                })
+                              }
+                              className="mt-2 rounded-xl border border-dashed border-ink/40 bg-cream/80 px-3 py-2 text-xs font-medium text-ink-muted transition hover:border-ink hover:bg-cream hover:text-ink"
+                            >
+                              + Add meal
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </section>
       )}
 
       {/* Recipe Picker Modal */}

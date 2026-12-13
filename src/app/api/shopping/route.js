@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { dbConnect } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { ShoppingItem } from "@/models/ShoppingItem";
+import { analyzeProductPlacement } from "@/lib/storage";
+import { isNonHalalText } from "@/lib/recipeRanker";
 import {
   formatZodError,
   shoppingBatchSchema,
@@ -86,24 +88,43 @@ export async function POST(request) {
       .select("normalizedName")
       .lean();
 
+    const isHalalUser = user.preferences?.dietary === "halal";
     const existingSet = new Set(existingUnbought.map((i) => i.normalizedName));
     const toInsert = [];
     let skippedCount = 0;
 
     for (const item of incoming) {
+      if (isHalalUser && isNonHalalText(item.name)) {
+        if (!isBatch) {
+          return NextResponse.json(
+            {
+              error:
+                "Non-halal items (such as bacon, ham, pork, or alcohol) cannot be added while Halal is selected.",
+            },
+            { status: 400 }
+          );
+        }
+        skippedCount += 1;
+        continue;
+      }
       const normalizedName = item.name.toLowerCase();
       if (existingSet.has(normalizedName)) {
         skippedCount += 1;
         continue;
       }
       existingSet.add(normalizedName);
+      const autoCategory =
+        item.category && item.category !== "Other"
+          ? item.category
+          : analyzeProductPlacement(item.name).category;
+
       toInsert.push({
         userId: user.id,
         name: item.name,
         normalizedName,
         quantity: item.quantity,
         unit: item.unit,
-        category: item.category || "Other",
+        category: autoCategory,
         isBought: false,
         sourceRecipeTitle: item.sourceRecipeTitle || "",
       });

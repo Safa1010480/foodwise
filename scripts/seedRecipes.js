@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import dns from "node:dns";
 import mongoose from "mongoose";
-import { classifyIngredientLine } from "../src/lib/ingredientParser.js";
+import { splitCompoundIngredientLine } from "../src/lib/ingredientParser.js";
 
 try {
   dns.setDefaultResultOrder("ipv4first");
@@ -225,7 +225,7 @@ function parseRecipeWikitext(wikitext) {
     if (!/^\s*[*#]+\s*\S/.test(line)) continue;
     const raw = cleanWikiMarkup(line.replace(/^\s*[*#]+\s*/, ""));
     if (!raw || raw.length < 2) continue;
-    ingredients.push(classifyIngredientLine(raw, subheading));
+    ingredients.push(...splitCompoundIngredientLine(raw, subheading));
   }
 
   const steps = [];

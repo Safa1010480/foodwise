@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { MealPlan } from "@/models/MealPlan";
 import { Recipe } from "@/models/Recipe";
 import { InventoryItem } from "@/models/InventoryItem";
-import { rankRecipesForUser } from "@/lib/recipeRanker";
+import { isNonHalalText, rankRecipesForUser } from "@/lib/recipeRanker";
 import {
   dateStringSchema,
   formatZodError,
@@ -91,11 +91,10 @@ export async function GET(request) {
       todayStr,
     });
 
-    // Also rank without preference filter only for looking up already-planned recipes
     const { recipes: allRanked } = rankRecipesForUser({
       recipes,
       inventoryItems,
-      preferences: {},
+      preferences: user.preferences || {},
       todayStr,
     });
     const allRankedById = new Map(allRanked.map((r) => [r.id, r]));
@@ -183,13 +182,32 @@ export async function POST(request) {
       };
     } else {
       const recipe = await Recipe.findById(recipeId)
-        .select("title cuisine")
+        .select("title cuisine ingredients")
         .lean();
       if (!recipe) {
         return NextResponse.json(
           { error: "Recipe not found." },
           { status: 404 }
         );
+      }
+
+      if (user.preferences?.dietary === "halal") {
+        const hasNonHalalRequired =
+          isNonHalalText(recipe.title) ||
+          (recipe.ingredients || []).some(
+            (ing) =>
+              (ing.role || "required") === "required" &&
+              isNonHalalText(`${ing.name} ${ing.raw}`)
+          );
+        if (hasNonHalalRequired) {
+          return NextResponse.json(
+            {
+              error:
+                "This recipe contains non-halal ingredients and cannot be added while Halal is selected.",
+            },
+            { status: 400 }
+          );
+        }
       }
       newEntry = {
         day,

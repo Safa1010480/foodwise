@@ -8,6 +8,7 @@ import { addDaysToDateString, getTodayInPakistan } from "@/lib/dates";
 import {
   STORAGE_LABELS,
   STORAGE_OPTIONS,
+  analyzeProductPlacement,
   suggestStorageFromCategory,
 } from "@/lib/storage";
 import { VintageCameraDoodle } from "@/components/KitchenDoodles";
@@ -94,17 +95,27 @@ export default function ScanClient({ initialQuota }) {
       setScanId(data.scanId);
       setScanModel(data.modelName || "");
       setDraftItems(
-        (data.items || []).map((item, idx) => ({
-          tempId: `${Date.now()}-${idx}`,
-          name: item.name,
-          quantity: String(item.quantity),
-          unit: item.unit,
-          category: item.category,
-          storage: suggestStorageFromCategory(item.category),
-          expiryDate: item.expiryDate,
-          isExpiryEstimated: true,
-          confirmed: false,
-        }))
+        (data.items || []).map((item, idx) => {
+          const analyzed = analyzeProductPlacement(item.name, item.category);
+          const category =
+            item.category && item.category !== "Other"
+              ? item.category
+              : analyzed.category;
+          const storage = analyzed.matched
+            ? analyzed.storage
+            : suggestStorageFromCategory(category);
+          return {
+            tempId: `${Date.now()}-${idx}`,
+            name: item.name,
+            quantity: String(item.quantity),
+            unit: item.unit,
+            category,
+            storage,
+            expiryDate: item.expiryDate,
+            isExpiryEstimated: true,
+            confirmed: false,
+          };
+        })
       );
     } catch {
       setError("Network error while scanning. Please check your connection.");

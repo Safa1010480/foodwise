@@ -8,6 +8,7 @@ import {
   GroceryBasketDoodle,
 } from "@/components/KitchenDoodles";
 import { INVENTORY_CATEGORIES, INVENTORY_UNITS } from "@/lib/validators";
+import { analyzeProductPlacement } from "@/lib/storage";
 
 export default function ShoppingClient() {
   const [items, setItems] = useState([]);
@@ -20,6 +21,7 @@ export default function ShoppingClient() {
   const [quantity, setQuantity] = useState("1");
   const [unit, setUnit] = useState("pcs");
   const [category, setCategory] = useState("Produce");
+  const [categoryTouched, setCategoryTouched] = useState(false);
   const [adding, setAdding] = useState(false);
 
   // Inline edit state
@@ -86,6 +88,7 @@ export default function ShoppingClient() {
 
       setName("");
       setQuantity("1");
+      setCategoryTouched(false);
       if (data.addedCount === 0 && data.skippedCount > 0) {
         setNotice("That item is already on your shopping list.");
       } else {
@@ -393,8 +396,15 @@ export default function ShoppingClient() {
             required
             maxLength={80}
             value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Item name (e.g. Milk, Tomatoes, Bread)"
+            onChange={(e) => {
+              const nextName = e.target.value;
+              setName(nextName);
+              if (!categoryTouched) {
+                const analyzed = analyzeProductPlacement(nextName);
+                if (analyzed.matched) setCategory(analyzed.category);
+              }
+            }}
+            placeholder="Item name (e.g. Milk, Salt, Tomatoes, Bread)"
             className="rounded-xl border-[1.5px] border-ink/55 bg-cream px-3.5 py-2.5 text-sm text-ink outline-none focus:border-ink focus:bg-white sm:col-span-5"
           />
           <input
@@ -420,7 +430,10 @@ export default function ShoppingClient() {
           </select>
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              setCategoryTouched(true);
+            }}
             className="rounded-xl border-[1.5px] border-ink/55 bg-cream px-2.5 py-2.5 text-sm text-ink outline-none focus:border-ink focus:bg-white sm:col-span-3"
           >
             {INVENTORY_CATEGORIES.map((cat) => (

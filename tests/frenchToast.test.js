@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyIngredientLine } from "../src/lib/ingredientParser.js";
-import { rankRecipesForUser } from "../src/lib/recipeRanker.js";
+import {
+  classifyIngredientLine,
+  splitCompoundIngredientLine,
+} from "../src/lib/ingredientParser.js";
+import { isNonHalalText, rankRecipesForUser } from "../src/lib/recipeRanker.js";
 
 function buildFrenchToastFixture() {
   return {
@@ -110,7 +113,7 @@ test("missingIngredients contains required items only (never optional or pantry 
 test("optional conflicts show warnings without hiding French Toast; required conflicts filter it out", () => {
   const recipe = buildFrenchToastFixture();
 
-  // Halal + nuts allergy: French Toast stays visible, bacon & nuts show warnings
+  // Halal + nuts allergy: French Toast stays visible, bacon is completely removed, nuts show allergy warning
   const halalResult = rankRecipesForUser({
     recipes: [recipe],
     inventoryItems: [],
@@ -126,13 +129,25 @@ test("optional conflicts show warnings without hiding French Toast; required con
   const baconOpt = halalResult.recipes[0].optionalIngredients.find((i) =>
     /bacon/i.test(i.name)
   );
+  const baconInList = halalResult.recipes[0].ingredients.find((i) =>
+    /bacon/i.test(i.name)
+  );
   const nutsOpt = halalResult.recipes[0].optionalIngredients.find((i) =>
     /nuts/i.test(i.name)
   );
-  assert.equal(baconOpt.isSafe, false);
-  assert.match(baconOpt.warning, /halal/i);
+  assert.equal(baconOpt, undefined);
+  assert.equal(baconInList, undefined);
+  assert.equal(halalResult.recipes[0].hiddenOptionalCount, 1);
+  assert.equal(halalResult.recipes[0].sourceName, "Wikibooks Cookbook");
+  assert.equal(halalResult.recipes[0].license, "CC BY-SA 4.0");
   assert.equal(nutsOpt.isSafe, false);
   assert.match(nutsOpt.warning, /nuts allergy/i);
+
+  // Direct non-halal detector covers bacon, ham, pork, and alcohol
+  assert.equal(isNonHalalText("Pre-cooked bacon"), true);
+  assert.equal(isNonHalalText("Smoked ham"), true);
+  assert.equal(isNonHalalText("Cooking wine"), true);
+  assert.equal(isNonHalalText("Chicken"), false);
 
   // Vegan: filtered out because eggs & milk are REQUIRED
   const veganResult = rankRecipesForUser({
@@ -143,4 +158,27 @@ test("optional conflicts show warnings without hiding French Toast; required con
   });
   assert.equal(veganResult.recipes.length, 0);
   assert.equal(veganResult.filteredOutCount, 1);
+});
+
+test("splitCompoundIngredientLine splits comma+and combos while preserving or-choices", () => {
+  const split = splitCompoundIngredientLine(
+    "Smoked salmon, crispy potatoes and herb sour cream",
+    "Optional toppings"
+  );
+  assert.deepEqual(
+    split.map((i) => i.name),
+    ["Smoked salmon", "Crispy potatoes", "Herb sour cream"]
+  );
+  assert.ok(split.every((i) => i.role === "optional"));
+
+  // "or" choice stays 1 ingredient
+  const orChoice = splitCompoundIngredientLine(
+    "Butter, margarine, or cooking oil",
+    ""
+  );
+  assert.equal(orChoice.length, 1);
+
+  // Known single ingredient containing "and" stays 1 ingredient
+  const single = splitCompoundIngredientLine("Half and half", "");
+  assert.equal(single.length, 1);
 });

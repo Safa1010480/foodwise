@@ -89,6 +89,7 @@ Rules:
 - quantity must be a positive number (default 1 if unclear).
 - estimatedExpiryDays must be a reasonable whole number between 1 and 365 representing typical shelf life from today.
 - Do not include non-food items (soap, bags, tax lines, totals).
+- Put only ONE grocery item per object. Never combine multiple foods with commas or "and" (for example, list "Smoked salmon", "Crispy potatoes", and "Sour cream" as 3 separate entries).
 - If no food items are visible, return { "items": [] }.`;
 
   const base64Image = buffer.toString("base64");
@@ -194,8 +195,37 @@ Rules:
     throw err;
   }
 
+  const expandedItems = [];
+  for (const item of validated.data.items) {
+    const hasCommaAnd =
+      item.name.includes(",") &&
+      /\band\b|&/i.test(item.name) &&
+      !/\bor\b/i.test(item.name);
+
+    if (!hasCommaAnd) {
+      expandedItems.push(item);
+      continue;
+    }
+
+    const parts = item.name
+      .split(/\s*,\s*|\s+and\s+|\s*&\s*/i)
+      .map((p) => p.replace(/^and\s+/i, "").trim())
+      .filter((p) => p.length >= 3);
+
+    if (parts.length <= 1) {
+      expandedItems.push(item);
+    } else {
+      for (const part of parts) {
+        expandedItems.push({
+          ...item,
+          name: part.charAt(0).toUpperCase() + part.slice(1),
+        });
+      }
+    }
+  }
+
   return {
     modelName,
-    items: validated.data.items,
+    items: expandedItems,
   };
 }

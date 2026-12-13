@@ -2,9 +2,12 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { dbConnect } from "@/lib/db";
 import { InventoryItem } from "@/models/InventoryItem";
+import { MealPlan } from "@/models/MealPlan";
 import {
   getExpiryStatus,
   getTodayInPakistan,
+  getWeekDays,
+  getWeekStartInPakistan,
   toDateString,
 } from "@/lib/dates";
 import { resolveStorage } from "@/lib/storage";
@@ -22,10 +25,15 @@ export default async function KitchenPage() {
 
   await dbConnect();
   const todayStr = getTodayInPakistan();
+  const weekStart = getWeekStartInPakistan(todayStr);
+  const todayMeta = getWeekDays(weekStart).find((d) => d.dateStr === todayStr);
 
-  const docs = await InventoryItem.find({ userId: user.id })
-    .sort({ expiryDate: 1, createdAt: -1 })
-    .lean();
+  const [docs, planDoc] = await Promise.all([
+    InventoryItem.find({ userId: user.id })
+      .sort({ expiryDate: 1, createdAt: -1 })
+      .lean(),
+    MealPlan.findOne({ userId: user.id, weekStart }).lean(),
+  ]);
 
   const items = docs.map((doc) => {
     const expiryDate = toDateString(doc.expiryDate);
@@ -45,5 +53,24 @@ export default async function KitchenPage() {
     };
   });
 
-  return <KitchenDashboard user={user} initialItems={items} />;
+  const todayEntries = (planDoc?.entries || [])
+    .filter((e) => e.day === todayMeta?.key)
+    .map((e) => ({
+      id: String(e._id),
+      slot: e.slot,
+      entryType: e.entryType || "recipe",
+      recipeTitle: e.recipeTitle,
+    }));
+
+  return (
+    <KitchenDashboard
+      user={user}
+      initialItems={items}
+      todayMenu={{
+        dayLabel: todayMeta?.fullLabel || "Today",
+        shortDate: todayMeta?.shortDate || "",
+        entries: todayEntries,
+      }}
+    />
+  );
 }

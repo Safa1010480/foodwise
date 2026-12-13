@@ -7,6 +7,7 @@ import { getOrChoiceOptions } from "@/lib/ingredientParser";
 import {
   STORAGE_LABELS,
   STORAGE_OPTIONS,
+  analyzeProductPlacement,
   suggestStorageFromCategory,
 } from "@/lib/storage";
 
@@ -17,15 +18,26 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
   const [rows, setRows] = useState(() =>
     boughtItems.map((item) => {
       const choices = getOrChoiceOptions(item.name);
+      const pickedName = choices.length > 0 ? choices[0] : item.name;
+      const analyzed = analyzeProductPlacement(
+        pickedName,
+        item.category && item.category !== "Other" ? item.category : null
+      );
+      const finalCategory =
+        item.category && item.category !== "Other"
+          ? item.category
+          : analyzed.category;
       return {
         shoppingItemId: item.id,
         originalName: item.name,
         choices,
-        name: choices.length > 0 ? choices[0] : item.name,
+        name: pickedName,
         quantity: String(item.quantity || 1),
         unit: item.unit || "pcs",
-        category: item.category || "Other",
-        storage: suggestStorageFromCategory(item.category || "Other"),
+        category: finalCategory,
+        storage: analyzed.matched
+          ? analyzed.storage
+          : suggestStorageFromCategory(finalCategory),
         expiryDate: defaultExpiry,
       };
     })
@@ -146,9 +158,18 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
                           <button
                             key={choice}
                             type="button"
-                            onClick={() =>
-                              updateRow(row.shoppingItemId, { name: choice })
-                            }
+                            onClick={() => {
+                              const analyzed = analyzeProductPlacement(choice);
+                              updateRow(row.shoppingItemId, {
+                                name: choice,
+                                ...(analyzed.matched
+                                  ? {
+                                      category: analyzed.category,
+                                      storage: analyzed.storage,
+                                    }
+                                  : {}),
+                              });
+                            }}
                             className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
                               row.name === choice
                                 ? "border-ink bg-rust text-cream"

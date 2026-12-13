@@ -147,3 +147,44 @@ export function classifyIngredientLine(rawLine, subheading = "") {
     alternatives: alternatives.length > 0 ? alternatives : [normalizedName],
   };
 }
+
+const DO_NOT_SPLIT_AND_RE = /\b(half and half|macaroni and cheese|mac and cheese|peanut butter and jelly|sweet and sour|hot and sour)\b/i;
+
+/**
+ * Splits compound "A, B and C" lines (e.g. "Smoked salmon, crispy potatoes and herb sour cream")
+ * into separate classified ingredients, while keeping "or" choices (e.g. "Milk or cream",
+ * "Butter, margarine, or cooking oil") together as a single ingredient.
+ */
+export function splitCompoundIngredientLine(rawLine, subheading = "") {
+  const base = classifyIngredientLine(rawLine, subheading);
+  const name = base.name;
+
+  // Never split "or" choices or well-known single dishes containing "and"
+  if (!/\band\b|&/i.test(name) || /\bor\b/i.test(name) || DO_NOT_SPLIT_AND_RE.test(name)) {
+    return [base];
+  }
+
+  const parts = name
+    .split(/\s*,\s*|\s+and\s+|\s*&\s*/i)
+    .map((p) => p.replace(/^and\s+/i, "").trim())
+    .filter((p) => p.length >= 3);
+
+  if (parts.length <= 1) {
+    return [base];
+  }
+
+  return parts.map((part) => {
+    const partClassified = classifyIngredientLine(part, subheading);
+    return {
+      ...partClassified,
+      // Preserve the original Wikibooks line and optional status if the parent line was optional
+      raw: base.raw,
+      role:
+        partClassified.role === "pantry_staple"
+          ? "pantry_staple"
+          : base.role === "optional"
+            ? "optional"
+            : partClassified.role,
+    };
+  });
+}

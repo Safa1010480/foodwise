@@ -1,5 +1,8 @@
 import { getExpiryStatus, getTodayInPakistan } from "./dates.js";
-import { classifyIngredientLine } from "./ingredientParser.js";
+import {
+  classifyIngredientLine,
+  splitCompoundIngredientLine,
+} from "./ingredientParser.js";
 
 const NON_VEGETARIAN_WORDS = [
   "chicken",
@@ -49,6 +52,9 @@ const NON_HALAL_WORDS = [
   "lard",
   "prosciutto",
   "pepperoni",
+  "pancetta",
+  "chorizo",
+  "salami",
   "wine",
   "beer",
   "alcohol",
@@ -104,6 +110,10 @@ function containsKeyword(haystack, keyword) {
   const normKey = normalizeForMatch(keyword);
   if (!normKey) return false;
   return normHaystack.includes(` ${normKey} `);
+}
+
+export function isNonHalalText(text) {
+  return NON_HALAL_WORDS.some((w) => containsKeyword(text, w));
 }
 
 function getConflictReasonForText(text, preferences = {}) {
@@ -230,7 +240,23 @@ export function rankRecipesForUser({
   const ranked = [];
 
   for (const recipe of recipes) {
-    const classified = (recipe.ingredients || []).map(ensureClassifiedIngredient);
+    const classified = (recipe.ingredients || []).flatMap((ing) => {
+      const ensured = ensureClassifiedIngredient(ing);
+      // Split any previously-seeded compound "A, B and C" ingredient cleanly at read time too
+      if (/\band\b|&/i.test(ensured.name) && !/\bor\b/i.test(ensured.name)) {
+        const split = splitCompoundIngredientLine(
+          ensured.name,
+          ensured.role === "optional" ? "optional" : ""
+        );
+        if (split.length > 1) {
+          return split.map((part) => ({
+            ...part,
+            raw: ensured.raw,
+          }));
+        }
+      }
+      return [ensured];
+    });
 
     const requiredList = classified.filter((i) => i.role === "required");
     const optionalList = classified.filter((i) => i.role === "optional");
@@ -272,8 +298,37 @@ export function rankRecipesForUser({
       }
     }
 
-    // Optional ingredients: never counted in match % or missing list; warn if conflicting
-    const optionalIngredients = optionalList.map((ing) => {
+    // Optional ingredients: when halal is selected, completely remove any non-halal
+    // items (bacon, ham, pork, alcohol) so they never appear anywhere on the recipe.
+    const isHalalUser = preferences?.dietary === "halal";
+
+    const visibleOptionalList = isHalalUser
+      ? optionalList.filter((ing) => !isNonHalalText(`${ing.name} ${ing.raw}`))
+      : optionalList;
+
+    const hiddenOptionalCount = optionalList.length - visibleOptionalList.length;
+
+    const visibleIngredients = isHalalUser
+      ? classified.filter((ing) => !isNonHalalText(`${ing.name} ${ing.raw}`))
+      : classified;
+
+    const safeMissingIngredients = isHalalUser
+      ? missingIngredients.filter(
+          (ing) => !isNonHalalText(`${ing.name} ${ing.raw}`)
+        )
+      : missingIngredients;
+
+    const safeAvailableIngredients = isHalalUser
+      ? availableIngredients.filter(
+          (ing) =>
+            !isNonHalalText(
+              `${ing.name} ${ing.raw} ${ing.matchedInventoryName || ""}`
+            )
+        )
+      : availableIngredients;
+
+    // Remaining optional ingredients: never counted in match % or missing list; warn if conflicting
+    const optionalIngredients = visibleOptionalList.map((ing) => {
       const conflict = getConflictReasonForText(
         `${ing.name} ${ing.raw}`,
         preferences
@@ -338,7 +393,7 @@ export function rankRecipesForUser({
       id,
       title: recipe.title,
       cuisine: recipe.cuisine,
-      ingredients: classified,
+      ingredients: visibleIngredients,
       steps: recipe.steps || [],
       tags: recipe.tags || [],
       sourceName: recipe.sourceName,
@@ -348,9 +403,10 @@ export function rankRecipesForUser({
       matchPercent,
       urgentMatches,
       score,
-      availableIngredients,
-      missingIngredients,
+      availableIngredients: safeAvailableIngredients,
+      missingIngredients: safeMissingIngredients,
       optionalIngredients,
+      hiddenOptionalCount,
       pantryStaples,
       reasons,
       isFavorite: favoriteIds.has(id),

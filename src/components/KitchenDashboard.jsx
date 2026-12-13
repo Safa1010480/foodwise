@@ -62,7 +62,11 @@ function shortExpiryText(item) {
   return `${item.daysLeft}d left`;
 }
 
-export default function KitchenDashboard({ user, initialItems = [] }) {
+export default function KitchenDashboard({
+  user,
+  initialItems = [],
+  todayMenu = { dayLabel: "Today", shortDate: "", entries: [] },
+}) {
   const router = useRouter();
   const [items, setItems] = useState(initialItems);
   const [justEntered, setJustEntered] = useState(false);
@@ -221,7 +225,7 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
       {/* Main Illustrated Kitchen Wall: Fridge, Pantry, Spice Cabinet */}
       <section
         aria-label="Interactive kitchen storage cabinets"
-        className="sketch-card relative overflow-hidden rounded-3xl p-4 sm:p-6"
+        className="sketch-card relative rounded-3xl p-4 sm:p-6"
       >
         <div className="mb-5 flex items-end justify-between border-b-2 border-ink/75 pb-2">
           <div className="flex items-end gap-2">
@@ -411,6 +415,90 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
               </div>
             );
           })}
+        </div>
+
+        {/* Pinned Corkboard Menu of Today's Meals */}
+        <div className="corkboard-frame mt-6 rounded-2xl p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-3.5 rounded-full border border-ink bg-rust shadow-xs"
+              />
+              <h2 className="font-serif text-xl font-semibold text-ink">
+                Today&apos;s Menu Corkboard ({todayMenu.dayLabel}
+                {todayMenu.shortDate ? `, ${todayMenu.shortDate}` : ""})
+              </h2>
+            </div>
+
+            <Link
+              href="/meal-plan"
+              className="sketch-pill rounded-full bg-cream px-3.5 py-1 text-xs font-semibold text-ink transition hover:bg-paper-deep"
+            >
+              Open Full Menu Board →
+            </Link>
+          </div>
+
+          {todayMenu.entries.length === 0 ? (
+            <div className="cork-note relative rounded-xl p-5 pt-6 text-center">
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-ink bg-rust"
+              />
+              <p className="font-serif text-base font-medium text-ink">
+                No meals pinned for {todayMenu.dayLabel} yet
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                Plan breakfast, lunch, or dinner on your Weekly Menu Board.
+              </p>
+              <Link
+                href="/meal-plan"
+                className="sketch-pill mt-3 inline-flex rounded-full bg-rust px-4 py-1.5 text-xs font-semibold text-cream transition hover:bg-rust-dark"
+              >
+                + Pin Today&apos;s Meals
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {["breakfast", "lunch", "dinner"].map((slot, idx) => {
+                const entry = todayMenu.entries.find((e) => e.slot === slot);
+                const pinColor = idx === 1 ? "bg-sage" : "bg-rust";
+
+                return (
+                  <div
+                    key={slot}
+                    className="cork-note relative rounded-xl p-3.5 pt-4"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-1/2 top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-ink ${pinColor}`}
+                    />
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                      {slot}
+                    </p>
+                    {entry ? (
+                      <p
+                        className={`mt-1 font-serif text-base font-medium ${
+                          entry.entryType === "skip"
+                            ? "italic text-ink-muted"
+                            : "text-ink"
+                        }`}
+                      >
+                        {entry.recipeTitle}
+                      </p>
+                    ) : (
+                      <Link
+                        href="/meal-plan"
+                        className="mt-1 inline-block text-xs font-medium text-rust hover:underline"
+                      >
+                        + Pin {slot}
+                      </Link>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Lower Kitchen Wall Rooms */}

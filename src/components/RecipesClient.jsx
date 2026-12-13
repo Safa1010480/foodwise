@@ -693,6 +693,15 @@ export default function RecipesClient() {
                   </div>
                 )}
 
+                {/* Short note when optional non-halal items were hidden */}
+                {recipe.hiddenOptionalCount > 0 && (
+                  <p className="mt-2 text-xs text-ink-muted">
+                    {recipe.hiddenOptionalCount} optional non-halal item
+                    {recipe.hiddenOptionalCount === 1 ? " was" : "s were"}{" "}
+                    hidden for your Halal preference.
+                  </p>
+                )}
+
                 {/* Required Attribution */}
                 <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-ink/15 pt-3 text-[11px] text-ink-muted">
                   <span>{recipe.attributionNote}</span>

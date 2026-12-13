@@ -72,10 +72,17 @@ export async function POST(request) {
     const { recipes: rankedList } = rankRecipesForUser({
       recipes: [recipeDoc],
       inventoryItems,
-      preferences: {},
+      preferences: user.preferences || {},
       todayStr,
     });
     const ranked = rankedList[0];
+
+    if (!ranked) {
+      return NextResponse.json(
+        { error: "This recipe conflicts with your saved food preferences." },
+        { status: 400 }
+      );
+    }
 
     const activeInventoryNames = inventoryItems
       .filter((item) => getExpiryStatus(item.expiryDate, todayStr).status !== "expired")

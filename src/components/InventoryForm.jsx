@@ -6,6 +6,7 @@ import { addDaysToDateString, getTodayInPakistan } from "@/lib/dates";
 import {
   STORAGE_LABELS,
   STORAGE_OPTIONS,
+  analyzeProductPlacement,
   resolveStorage,
   suggestStorageFromCategory,
 } from "@/lib/storage";
@@ -23,15 +24,32 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
   const [storage, setStorage] = useState(
     item ? resolveStorage(item) : suggestStorageFromCategory("Produce")
   );
+  const [categoryTouched, setCategoryTouched] = useState(isEditing);
   const [storageTouched, setStorageTouched] = useState(isEditing);
+  const [autoDetected, setAutoDetected] = useState(false);
   const [expiryDate, setExpiryDate] = useState(
     item?.expiryDate || defaultExpiry
   );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
+  function handleNameChange(nextName) {
+    setName(nextName);
+    if (isEditing) return;
+
+    const analyzed = analyzeProductPlacement(nextName);
+    if (analyzed.matched) {
+      if (!categoryTouched) setCategory(analyzed.category);
+      if (!storageTouched) setStorage(analyzed.storage);
+      setAutoDetected(true);
+    } else {
+      setAutoDetected(false);
+    }
+  }
+
   function handleCategoryChange(nextCategory) {
     setCategory(nextCategory);
+    setCategoryTouched(true);
     if (!storageTouched) {
       setStorage(suggestStorageFromCategory(nextCategory));
     }
@@ -120,10 +138,17 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
               required
               maxLength={80}
               value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Milk, Tomatoes, Daal Masoor, Eggs"
+              onChange={(e) => handleNameChange(e.target.value)}
+              placeholder="e.g. Milk, Salt, Tomatoes, Daal Masoor, Eggs"
               className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
             />
+            {autoDetected && !isEditing && (
+              <p className="mt-1 text-xs text-sage">
+                Auto-sorted to{" "}
+                <strong className="text-ink">{category}</strong> ·{" "}
+                <strong className="text-ink">{STORAGE_LABELS[storage]}</strong>
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">

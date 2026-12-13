@@ -5,7 +5,8 @@ import { MealPlan } from "@/models/MealPlan";
 import { Recipe } from "@/models/Recipe";
 import { InventoryItem } from "@/models/InventoryItem";
 import { ShoppingItem } from "@/models/ShoppingItem";
-import { rankRecipesForUser } from "@/lib/recipeRanker";
+import { analyzeProductPlacement } from "@/lib/storage";
+import { isNonHalalText, rankRecipesForUser } from "@/lib/recipeRanker";
 import { formatZodError, mealPlanToShoppingSchema } from "@/lib/validators";
 import { getTodayInPakistan, getWeekStartInPakistan } from "@/lib/dates";
 
@@ -74,10 +75,11 @@ export async function POST(request) {
     const { recipes: ranked } = rankRecipesForUser({
       recipes,
       inventoryItems,
-      preferences: {},
+      preferences: user.preferences || {},
       todayStr,
     });
 
+    const isHalalUser = user.preferences?.dietary === "halal";
     const existingSet = new Set(existingUnbought.map((i) => i.normalizedName));
     const toInsert = [];
     let skippedCount = 0;
@@ -85,6 +87,10 @@ export async function POST(request) {
     for (const r of ranked) {
       for (const ing of r.missingIngredients || []) {
         const finalName = (overrides[ing.name] || ing.name).trim();
+        if (isHalalUser && isNonHalalText(finalName)) {
+          skippedCount += 1;
+          continue;
+        }
         const normalizedName = finalName.toLowerCase();
         if (existingSet.has(normalizedName)) {
           skippedCount += 1;
@@ -97,7 +103,7 @@ export async function POST(request) {
           normalizedName,
           quantity: 1,
           unit: "pcs",
-          category: "Other",
+          category: analyzeProductPlacement(finalName).category,
           isBought: false,
           sourceRecipeTitle: `Week of ${weekStart}`,
         });
