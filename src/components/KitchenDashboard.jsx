@@ -11,6 +11,7 @@ import {
   KettleDoodle,
   KitchenNotebookDoodle,
   PantryJarDoodle,
+  RecipeBookDoodle,
   ScanLogbookDoodle,
   TeacupDoodle,
   VintageCameraDoodle,
@@ -360,11 +361,29 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
           </div>
         </div>
 
-        {/* Lower Countertop: AI Photo Scanner & Scan History Logbook */}
-        <div className="mt-6 grid grid-cols-1 gap-4 border-t-2 border-ink/75 pt-6 sm:grid-cols-2">
+        {/* Lower Countertop: Recipes, AI Photo Scanner & Scan History Logbook */}
+        <div className="mt-6 grid grid-cols-1 gap-4 border-t-2 border-ink/75 pt-6 sm:grid-cols-3">
+          <Link
+            href="/recipes"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-5"
+          >
+            <div>
+              <span className="font-hand text-lg font-semibold text-rust">
+                Recipe Book
+              </span>
+              <h2 className="font-serif text-xl font-medium text-ink">
+                Cook What&apos;s Fresh
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted">
+                Ranked meals &amp; AI swaps from your shelf →
+              </p>
+            </div>
+            <RecipeBookDoodle className="h-16 w-16 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
+          </Link>
+
           <Link
             href="/scan"
-            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-4 rounded-2xl p-5"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-5"
           >
             <div>
               <span className="font-hand text-lg font-semibold text-rust">
@@ -374,28 +393,28 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
                 Scan Grocery Photo
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Snap groceries or receipts, then confirm estimated expiry dates →
+                Snap groceries &amp; confirm expiry dates →
               </p>
             </div>
-            <VintageCameraDoodle className="h-18 w-18 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
+            <VintageCameraDoodle className="h-16 w-16 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
           </Link>
 
           <Link
             href="/scan/history"
-            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-4 rounded-2xl p-5"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-3 rounded-2xl p-5"
           >
             <div>
               <span className="font-hand text-lg font-semibold text-sage">
                 Scan Logbook
               </span>
               <h2 className="font-serif text-xl font-medium text-ink">
-                Past Scans & Accuracy
+                Past Scans
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Browse past photos, edits, and rate scan accuracy →
+                Review past photos &amp; rate accuracy →
               </p>
             </div>
-            <ScanLogbookDoodle className="h-18 w-18 shrink-0 transition-transform duration-300 group-hover:rotate-3" />
+            <ScanLogbookDoodle className="h-16 w-16 shrink-0 transition-transform duration-300 group-hover:rotate-3" />
           </Link>
         </div>
       </section>

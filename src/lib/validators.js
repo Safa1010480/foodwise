@@ -188,6 +188,47 @@ export const scanUpdateSchema = z
     "Provide isCorrect or userCorrections to update this scan."
   );
 
+export const recipeIdSchema = z.object({
+  recipeId: z.string().trim().min(1, "Recipe ID is required."),
+});
+
+export const aiRecipeExplainSchema = z.object({
+  whyItFits: z.string().trim().min(5).max(500),
+  substitutions: z
+    .array(
+      z.object({
+        missing: z.string().trim().min(1).max(80),
+        substitute: z.string().trim().min(1).max(100),
+        note: z.string().trim().min(1).max(200),
+      })
+    )
+    .max(8),
+  hostelTip: z.string().trim().min(5).max(300),
+});
+
+export const shoppingItemSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Item name is required.")
+    .max(80, "Item name must be 80 characters or fewer."),
+  quantity: z.coerce
+    .number({ message: "Quantity must be a number." })
+    .positive("Quantity must be greater than 0.")
+    .max(10000)
+    .optional()
+    .default(1),
+  unit: z.enum(INVENTORY_UNITS).optional().default("pcs"),
+  sourceRecipeTitle: z.string().trim().max(120).optional().default(""),
+});
+
+export const shoppingBatchSchema = z.object({
+  items: z
+    .array(shoppingItemSchema)
+    .min(1, "Provide at least one shopping item.")
+    .max(40, "You can add up to 40 items at once."),
+});
+
 export function formatZodError(error) {
   return error?.issues?.[0]?.message || "Please check your input and try again.";
 }

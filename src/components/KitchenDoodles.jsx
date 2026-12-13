@@ -595,6 +595,52 @@ export function ScanLogbookDoodle({ className = "w-20 h-20" }) {
   );
 }
 
+export function RecipeBookDoodle({ className = "w-20 h-20" }) {
+  return (
+    <svg
+      viewBox="0 0 88 88"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Open vintage cookbook pages */}
+      <path
+        d="M14 26c10-5 22-4 30 3 8-7 20-8 30-3v40c-10-4-22-3-30 3-8-6-20-7-30-3V26Z"
+        fill="#FAF6EE"
+        stroke="#1C1A17"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      {/* Center spine */}
+      <path d="M44 29v40" stroke="#1C1A17" strokeWidth="1.7" />
+      {/* Left page lines */}
+      <path
+        d="M21 37h16M21 44h14M21 51h16M21 58h11"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {/* Right page herb sketch */}
+      <path
+        d="M59 57V36M59 48c-4-3-8-3-10-1 2 3 6 4 10 1ZM59 43c4-3 8-3 10-1-2 3-6 4-10 1Z"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Bookmark ribbon */}
+      <path
+        d="M52 24v12l3-2.5 3 2.5V24"
+        fill="#B8532A"
+        stroke="#1C1A17"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 // Category-specific small vintage food doodle for inventory cards
 export function FoodCategoryDoodle({ category, className = "w-9 h-9" }) {
   switch (category) {

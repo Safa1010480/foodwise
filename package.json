@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "seed:recipes": "node scripts/seedRecipes.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

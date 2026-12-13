@@ -1,0 +1,118 @@
+/**
+ * Classifies and cleans ingredient lines parsed directly from Wikibooks Cookbook
+ * without modifying the original source text (stored separately as `raw`).
+ */
+
+const OPTIONAL_SUBHEADING_RE =
+  /\b(optional|toppings?|garnish(?:es)?|serving|to serve|flavour?ings?|seasonings?|variations?|accompaniments?|extras?)\b/i;
+
+const OPTIONAL_LINE_RE =
+  /\b(optional|to serve|for serving|for garnish|to garnish|if desired|as desired|for topping|to top)\b/i;
+
+// Exact plain pantry staples (salt, pepper, water) — excludes bell pepper, chili pepper, rose water, etc.
+const PANTRY_STAPLE_RE =
+  /^(?:(?:table|sea|kosher|fine|coarse|pinch of)\s+)?salt$|^(?:(?:freshly\s+)?(?:ground|cracked)\s+)?(?:black\s+|white\s+)?pepper$|^(?:warm|cold|hot|boiling|lukewarm|iced|plain|tap|filtered)?\s*water$|^salt\s+(?:and|&|or)\s+(?:black\s+)?pepper$/i;
+
+function capitalizeFirst(str) {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+/**
+ * Strips leading measurements, fractions, units, parentheticals, and trailing
+ * prep instructions to produce a clean, readable ingredient name.
+ */
+export function extractCleanIngredientName(rawLine) {
+  let cleaned = String(rawLine || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/^about\s+/i, "")
+    .replace(/^a\s+(?:splash|dash|pinch|handful|little|bit|knob|sprig|slice|clove|piece|bunch)\s+of\s+/i, "")
+    .replace(
+      /^[\d\s/.,¼½¾⅓⅔⅛–-]+(?:cups?|tbsp\.?|tablespoons?|tsp\.?|teaspoons?|grams?|g\b|kg\b|ml\b|l\b|liters?|litres?|oz\b|ounces?|lbs?\.?|pounds?|pinch(?:es)?|cloves?|slices?|pieces?|cans?|tins?|bunches?|sprigs?|stalks?|heads?|sticks?|pods?|leaves?|leaf|large|medium|small|fresh|dried|finely|coarsely|lightly|melted|softened|beaten|whisked|chopped|diced|minced|grated|sliced|ground|warm|cold|hot|of\b|\s)*/gi,
+      ""
+    )
+    .replace(
+      /\s*,\s*(?:cut|chopped|diced|minced|sliced|grated|soaked|peeled|crushed|beaten|whisked|melted|softened|drained|rinsed|washed|seeded|halved|quartered|toasted|roasted|ground|divided|plus more|at room temperature|for greasing|for frying|for cooking|for garnish|to garnish|to serve|for serving|to taste|optional|if desired|as needed).*$/i,
+      ""
+    )
+    .replace(
+      /\s+(?:for greasing.*|for frying.*|for cooking.*|for garnish.*|to garnish.*|to serve.*|for serving.*|to taste.*|if desired.*|as needed.*|as desired.*|\(?optional\)?.*)$/i,
+      ""
+    )
+    .replace(/\s+/g, " ")
+    .replace(/^[,;:\-–\s]+|[,;:\-–\s]+$/g, "")
+    .trim();
+
+  if (!cleaned || cleaned.length < 2) {
+    cleaned = String(rawLine || "").split(",")[0].trim();
+  }
+
+  return capitalizeFirst(cleaned.slice(0, 80));
+}
+
+/**
+ * Splits "or" choices (e.g. "butter, margarine, or cooking oil" or "sugar or honey")
+ * into normalized alternative names so having ANY one matches as 1 ingredient.
+ */
+export function extractAlternatives(cleanName) {
+  const lower = String(cleanName || "").toLowerCase().trim();
+  if (!lower) return [];
+
+  const hasOr = /\bor\b/i.test(lower);
+  const parts = hasOr
+    ? lower
+        .split(/\s*,\s*|\s+or\s+/i)
+        .map((p) => p.replace(/^or\s+/i, "").trim())
+        .filter(Boolean)
+    : [lower];
+
+  const alternatives = new Set();
+  for (const part of parts) {
+    // Skip vague trailing phrases like "other spices" or "similar"
+    if (/^(?:other|any other|similar)\b/i.test(part)) {
+      const noun = part.replace(/^(?:other|any other|similar)\s+/i, "").trim();
+      if (noun && noun.length >= 3) alternatives.add(noun);
+      continue;
+    }
+    alternatives.add(part);
+
+    // Helpful alias: "cooking oil" / "vegetable oil" also matches "oil"
+    if (/\b(?:cooking|vegetable|canola|sunflower|olive)\s+oil\b/.test(part)) {
+      alternatives.add("oil");
+    }
+  }
+
+  return [...alternatives];
+}
+
+/**
+ * Classifies a single fetched Wikibooks ingredient line into:
+ * - "pantry_staple" (salt, pepper, water)
+ * - "optional" (under an optional/topping/flavoring subheading OR explicitly marked optional/garnish/to serve)
+ * - "required" (everything else)
+ */
+export function classifyIngredientLine(rawLine, subheading = "") {
+  const raw = String(rawLine || "").trim();
+  const name = extractCleanIngredientName(raw);
+  const normalizedName = name.toLowerCase();
+  const alternatives = extractAlternatives(name);
+
+  let role = "required";
+
+  if (PANTRY_STAPLE_RE.test(normalizedName)) {
+    role = "pantry_staple";
+  } else if (
+    OPTIONAL_SUBHEADING_RE.test(subheading || "") ||
+    OPTIONAL_LINE_RE.test(raw)
+  ) {
+    role = "optional";
+  }
+
+  return {
+    raw,
+    name,
+    normalizedName,
+    role,
+    alternatives: alternatives.length > 0 ? alternatives : [normalizedName],
+  };
+}

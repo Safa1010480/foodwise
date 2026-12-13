@@ -84,6 +84,24 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/recipes",
+    label: "Recipes",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <path d="M4 6c3-1.5 6-1 8 1 2-2 5-2.5 8-1v13c-3-1.5-6-1-8 1-2-2-5-2.5-8-1V6Z" />
+        <path d="M12 7v13" />
+      </svg>
+    ),
+  },
+  {
     href: "/profile",
     label: "Notebook",
     icon: (
