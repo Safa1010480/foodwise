@@ -124,6 +124,7 @@ export default function InventoryClient() {
       }
 
       await fetchInventory();
+      window.dispatchEvent(new Event("foodwise:inventory-changed"));
     } catch {
       setError("Network error while updating item. Please try again.");
     } finally {
@@ -136,6 +137,7 @@ export default function InventoryClient() {
     setEditingItem(null);
     setNotice(message);
     fetchInventory();
+    window.dispatchEvent(new Event("foodwise:inventory-changed"));
   }
 
   function handleClearFilters() {

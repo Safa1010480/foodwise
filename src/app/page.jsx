@@ -128,10 +128,10 @@ export default async function HomePage() {
         <section className="mt-8 rounded-3xl border border-sage-soft/80 bg-ivory-warm/70 p-6">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-serif text-lg font-medium text-forest-dark">
-              What is active in Stage 3
+              What is active in Stage 4
             </h2>
             <span className="rounded-full border border-sage-soft bg-ivory px-3 py-1 text-xs font-medium text-forest">
-              Stage 3
+              Stage 4
             </span>
           </div>
           <ul className="mt-4 space-y-3.5">
@@ -154,8 +154,8 @@ export default async function HomePage() {
       </div>
 
       <footer className="mt-12 border-t border-sage-soft/70 pt-6 text-xs text-ink-muted">
-        Next up in Stage 4: dedicated Expiry Alerts view and live alert badges
-        on your navigation bar.
+        Next up in Stage 5: compressed grocery photo scan with Gemini, Vercel
+        Blob storage, and scan history.
       </footer>
     </main>
   );

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-// Only real, active Stage 3 routes are listed here.
-// We will add Alerts, Scan, Recipes, Shopping, and Waste as each stage ships.
+// Only real, active Stage 4 routes are listed here.
+// We will add Scan, Recipes, Shopping, and Waste as each stage ships.
 const NAV_ITEMS = [
   {
     href: "/",
@@ -46,6 +46,25 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/alerts",
+    label: "Alerts",
+    showAlertBadge: true,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+      </svg>
+    ),
+  },
+  {
     href: "/profile",
     label: "Profile",
     icon: (
@@ -65,10 +84,41 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function Navbar({ user }) {
+export default function Navbar({ user, initialAlertCount = 0 }) {
   const pathname = usePathname();
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+  const [alertCount, setAlertCount] = useState(initialAlertCount);
+
+  const refreshAlertCount = useCallback(async () => {
+    try {
+      const res = await fetch("/api/alerts", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data?.counts?.total === "number") {
+        setAlertCount(data.counts.total);
+      }
+    } catch {
+      // Keep the last known count on transient network hiccups
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshAlertCount();
+  }, [pathname, refreshAlertCount]);
+
+  useEffect(() => {
+    function handleInventoryChanged() {
+      refreshAlertCount();
+    }
+    window.addEventListener("foodwise:inventory-changed", handleInventoryChanged);
+    return () => {
+      window.removeEventListener(
+        "foodwise:inventory-changed",
+        handleInventoryChanged
+      );
+    };
+  }, [refreshAlertCount]);
 
   async function handleLogout() {
     setSigningOut(true);
@@ -122,14 +172,29 @@ export default function Navbar({ user }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition ${
+                className={`flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition ${
                   isActive
                     ? "bg-forest text-ivory shadow-sm"
                     : "text-ink-muted hover:bg-sage-muted hover:text-forest-dark"
                 }`}
               >
-                {item.icon}
-                <span>{item.label}</span>
+                <span className="flex items-center gap-3">
+                  {item.icon}
+                  <span>{item.label}</span>
+                </span>
+
+                {item.showAlertBadge && alertCount > 0 && (
+                  <span
+                    aria-label={`${alertCount} expiry alert${alertCount === 1 ? "" : "s"}`}
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                      isActive
+                        ? "bg-ivory text-forest-dark"
+                        : "bg-terracotta text-white"
+                    }`}
+                  >
+                    {alertCount > 99 ? "99+" : alertCount}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -184,9 +249,9 @@ export default function Navbar({ user }) {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-sage-soft bg-ivory/95 px-3 py-2 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-sage-soft bg-ivory/95 px-2 py-2 backdrop-blur md:hidden"
       >
-        <div className="mx-auto flex max-w-md items-center justify-around gap-2">
+        <div className="mx-auto flex max-w-md items-center justify-around gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href === "/"
@@ -197,13 +262,23 @@ export default function Navbar({ user }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-xs font-medium transition ${
+                className={`relative flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-medium transition ${
                   isActive
                     ? "bg-forest text-ivory"
                     : "text-ink-muted hover:bg-sage-muted hover:text-forest-dark"
                 }`}
               >
-                {item.icon}
+                <span className="relative">
+                  {item.icon}
+                  {item.showAlertBadge && alertCount > 0 && (
+                    <span
+                      aria-label={`${alertCount} expiry alerts`}
+                      className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-terracotta px-1 text-[10px] font-bold text-white"
+                    >
+                      {alertCount > 99 ? "99+" : alertCount}
+                    </span>
+                  )}
+                </span>
                 <span>{item.label}</span>
               </Link>
             );
@@ -213,7 +288,7 @@ export default function Navbar({ user }) {
             type="button"
             onClick={handleLogout}
             disabled={signingOut}
-            className="flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-xs font-medium text-ink-muted transition hover:bg-ivory-warm hover:text-terracotta disabled:opacity-60"
+            className="flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-medium text-ink-muted transition hover:bg-ivory-warm hover:text-terracotta disabled:opacity-60"
           >
             <svg
               viewBox="0 0 24 24"
