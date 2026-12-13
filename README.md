@@ -3,7 +3,7 @@
 FoodWise is a mobile-first web app built to help students reduce food waste. Styled like a vintage illustrated kitchen storybook, it lets users scan groceries, track expiry dates in Pakistan time (`Asia/Karachi`), browse ranked recipe ideas, plan a weekly menu on a kitchen corkboard, manage a shopping list, and review real waste trends.
 
 - **Repository:** https://github.com/Safa1010480/foodwise
-- **Live App (Vercel):** `https://<your-vercel-url>.vercel.app` *(replace with your deployed Vercel URL)*
+- **Live App (Vercel):** `https://foodwise-eosin.vercel.app` 
 
 ---
 
