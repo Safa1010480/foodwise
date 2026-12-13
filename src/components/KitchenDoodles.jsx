@@ -468,6 +468,133 @@ export function KitchenTowelDoodle({ className = "w-14 h-18" }) {
   );
 }
 
+export function VintageCameraDoodle({ className = "w-20 h-20" }) {
+  return (
+    <svg
+      viewBox="0 0 88 88"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Flash & shutter button */}
+      <rect
+        x="24"
+        y="21"
+        width="10"
+        height="5"
+        rx="1.5"
+        fill="#B8532A"
+        stroke="#1C1A17"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M35 26l4-7h16l4 7"
+        fill="#F4EFE4"
+        stroke="#1C1A17"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      {/* Camera body */}
+      <rect
+        x="14"
+        y="26"
+        width="60"
+        height="40"
+        rx="7"
+        fill="#FAF6EE"
+        stroke="#1C1A17"
+        strokeWidth="1.9"
+      />
+      {/* Vintage sage stripe */}
+      <path d="M15 38h58" stroke="#6F876D" strokeWidth="2.4" />
+      {/* Lens */}
+      <circle
+        cx="46"
+        cy="47"
+        r="12"
+        fill="#F4EFE4"
+        stroke="#1C1A17"
+        strokeWidth="1.9"
+      />
+      <circle
+        cx="46"
+        cy="47"
+        r="6.5"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.6"
+      />
+      <circle cx="43.5" cy="44.5" r="1.8" fill="#FAF6EE" />
+      {/* Viewfinder */}
+      <rect
+        x="21"
+        y="31"
+        width="8"
+        height="5"
+        rx="1"
+        fill="#F3DFD5"
+        stroke="#1C1A17"
+        strokeWidth="1.4"
+      />
+    </svg>
+  );
+}
+
+export function ScanLogbookDoodle({ className = "w-20 h-20" }) {
+  return (
+    <svg
+      viewBox="0 0 88 88"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Back page */}
+      <rect
+        x="18"
+        y="16"
+        width="44"
+        height="56"
+        rx="4"
+        fill="#FAF6EE"
+        stroke="#1C1A17"
+        strokeWidth="1.9"
+      />
+      {/* Photo thumbnail box */}
+      <rect
+        x="25"
+        y="24"
+        width="18"
+        height="14"
+        rx="2"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M47 28h9M47 34h7M25 47h30M25 54h24M25 61h18"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {/* Magnifying glass */}
+      <circle
+        cx="61"
+        cy="56"
+        r="10"
+        fill="#F3DFD5"
+        stroke="#1C1A17"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M68 63l8 8"
+        stroke="#B8532A"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 // Category-specific small vintage food doodle for inventory cards
 export function FoodCategoryDoodle({ category, className = "w-9 h-9" }) {
   switch (category) {

@@ -1,5 +1,8 @@
 import { LoginAttempt } from "@/models/LoginAttempt";
+import { AiUsage } from "@/models/AiUsage";
+import { getTodayInPakistan } from "@/lib/dates";
 
+export const AI_DAILY_LIMIT = 20;
 const MAX_ATTEMPTS_PER_ACCOUNT = 5;
 const MAX_ATTEMPTS_PER_IP = 15;
 const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
@@ -79,4 +82,82 @@ export async function recordFailedLogin(ip, email) {
 export async function clearFailedLogins(ip, email) {
   const { accountKey } = buildKeys(ip, email);
   await LoginAttempt.deleteOne({ key: accountKey });
+}
+
+export async function getAiQuotaStatus(userId) {
+  const dateKey = getTodayInPakistan();
+  const doc = await AiUsage.findOne({ userId, dateKey }).lean();
+  const used = doc?.count || 0;
+  return {
+    used,
+    limit: AI_DAILY_LIMIT,
+    remaining: Math.max(0, AI_DAILY_LIMIT - used),
+    dateKey,
+  };
+}
+
+/**
+ * Atomically consumes 1 AI request from the user's 20/day quota.
+ * Safe for concurrent serverless requests on Vercel.
+ */
+export async function consumeAiQuota(userId) {
+  const dateKey = getTodayInPakistan();
+
+  // First try incrementing an existing document only if still below the daily cap
+  const incremented = await AiUsage.findOneAndUpdate(
+    { userId, dateKey, count: { $lt: AI_DAILY_LIMIT } },
+    { $inc: { count: 1 } },
+    { new: true }
+  ).lean();
+
+  if (incremented) {
+    return {
+      allowed: true,
+      used: incremented.count,
+      limit: AI_DAILY_LIMIT,
+      remaining: Math.max(0, AI_DAILY_LIMIT - incremented.count),
+      dateKey,
+    };
+  }
+
+  // Check if today's counter already exists (meaning it reached AI_DAILY_LIMIT)
+  const existing = await AiUsage.findOne({ userId, dateKey }).lean();
+  if (existing) {
+    return {
+      allowed: false,
+      used: existing.count,
+      limit: AI_DAILY_LIMIT,
+      remaining: 0,
+      dateKey,
+    };
+  }
+
+  // No record yet for today — create it with count: 1
+  try {
+    const created = await AiUsage.create({ userId, dateKey, count: 1 });
+    return {
+      allowed: true,
+      used: created.count,
+      limit: AI_DAILY_LIMIT,
+      remaining: AI_DAILY_LIMIT - created.count,
+      dateKey,
+    };
+  } catch (error) {
+    // Handle race condition if another request created today's record at the same millisecond
+    if (error?.code === 11000) {
+      return consumeAiQuota(userId);
+    }
+    throw error;
+  }
+}
+
+/**
+ * Refunds 1 AI request slot if a scan fails before completing.
+ */
+export async function refundAiQuota(userId) {
+  const dateKey = getTodayInPakistan();
+  await AiUsage.findOneAndUpdate(
+    { userId, dateKey, count: { $gt: 0 } },
+    { $inc: { count: -1 } }
+  );
 }

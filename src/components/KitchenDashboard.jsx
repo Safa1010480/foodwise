@@ -11,7 +11,9 @@ import {
   KettleDoodle,
   KitchenNotebookDoodle,
   PantryJarDoodle,
+  ScanLogbookDoodle,
   TeacupDoodle,
+  VintageCameraDoodle,
   WallCalendarDoodle,
 } from "@/components/KitchenDoodles";
 
@@ -356,6 +358,45 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
               </span>
             </Link>
           </div>
+        </div>
+
+        {/* Lower Countertop: AI Photo Scanner & Scan History Logbook */}
+        <div className="mt-6 grid grid-cols-1 gap-4 border-t-2 border-ink/75 pt-6 sm:grid-cols-2">
+          <Link
+            href="/scan"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-4 rounded-2xl p-5"
+          >
+            <div>
+              <span className="font-hand text-lg font-semibold text-rust">
+                AI Food Scanner
+              </span>
+              <h2 className="font-serif text-xl font-medium text-ink">
+                Scan Grocery Photo
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted">
+                Snap groceries or receipts, then confirm estimated expiry dates →
+              </p>
+            </div>
+            <VintageCameraDoodle className="h-18 w-18 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
+          </Link>
+
+          <Link
+            href="/scan/history"
+            className="sketch-card-light sketch-interactive group flex items-center justify-between gap-4 rounded-2xl p-5"
+          >
+            <div>
+              <span className="font-hand text-lg font-semibold text-sage">
+                Scan Logbook
+              </span>
+              <h2 className="font-serif text-xl font-medium text-ink">
+                Past Scans & Accuracy
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted">
+                Browse past photos, edits, and rate scan accuracy →
+              </p>
+            </div>
+            <ScanLogbookDoodle className="h-18 w-18 shrink-0 transition-transform duration-300 group-hover:rotate-3" />
+          </Link>
         </div>
       </section>
     </div>

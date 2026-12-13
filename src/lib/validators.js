@@ -157,6 +157,37 @@ export const inventoryRemoveSchema = z.object({
   reason: z.string().trim().max(100).optional().default(""),
 });
 
+export const aiExtractedItemSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  quantity: z.coerce.number().positive().max(10000),
+  unit: z.enum(INVENTORY_UNITS).catch("pcs"),
+  category: z.enum(INVENTORY_CATEGORIES).catch("Other"),
+  estimatedExpiryDays: z.coerce.number().int().min(1).max(365),
+});
+
+export const aiScanResponseSchema = z.object({
+  items: z.array(aiExtractedItemSchema).max(40),
+});
+
+export const scanCorrectionItemSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  quantity: z.coerce.number().positive().max(10000),
+  unit: z.enum(INVENTORY_UNITS),
+  category: z.enum(INVENTORY_CATEGORIES),
+  expiryDate: dateStringSchema,
+});
+
+export const scanUpdateSchema = z
+  .object({
+    isCorrect: z.boolean().optional(),
+    userCorrections: z.array(scanCorrectionItemSchema).max(50).optional(),
+  })
+  .refine(
+    (data) =>
+      data.isCorrect !== undefined || data.userCorrections !== undefined,
+    "Provide isCorrect or userCorrections to update this scan."
+  );
+
 export function formatZodError(error) {
   return error?.issues?.[0]?.message || "Please check your input and try again.";
 }

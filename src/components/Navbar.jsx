@@ -46,6 +46,24 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/scan",
+    label: "Scan",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" />
+        <circle cx="12" cy="14" r="3.5" />
+      </svg>
+    ),
+  },
+  {
     href: "/alerts",
     label: "Alerts",
     showAlertBadge: true,
