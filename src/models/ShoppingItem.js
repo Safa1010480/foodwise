@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { INVENTORY_UNITS } from "@/models/InventoryItem";
+import { INVENTORY_CATEGORIES, INVENTORY_UNITS } from "@/models/InventoryItem";
 
 const ShoppingItemSchema = new mongoose.Schema(
   {
@@ -32,6 +32,11 @@ const ShoppingItemSchema = new mongoose.Schema(
       type: String,
       enum: INVENTORY_UNITS,
       default: "pcs",
+    },
+    category: {
+      type: String,
+      enum: INVENTORY_CATEGORIES,
+      default: "Other",
     },
     isBought: {
       type: Boolean,

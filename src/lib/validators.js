@@ -219,6 +219,7 @@ export const shoppingItemSchema = z.object({
     .optional()
     .default(1),
   unit: z.enum(INVENTORY_UNITS).optional().default("pcs"),
+  category: z.enum(INVENTORY_CATEGORIES).optional().default("Other"),
   sourceRecipeTitle: z.string().trim().max(120).optional().default(""),
 });
 
@@ -227,6 +228,46 @@ export const shoppingBatchSchema = z.object({
     .array(shoppingItemSchema)
     .min(1, "Provide at least one shopping item.")
     .max(40, "You can add up to 40 items at once."),
+});
+
+export const shoppingUpdateSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1, "Item name is required.")
+      .max(80, "Item name must be 80 characters or fewer.")
+      .optional(),
+    quantity: z.coerce
+      .number({ message: "Quantity must be a number." })
+      .positive("Quantity must be greater than 0.")
+      .max(10000)
+      .optional(),
+    unit: z.enum(INVENTORY_UNITS).optional(),
+    category: z.enum(INVENTORY_CATEGORIES).optional(),
+    isBought: z.boolean().optional(),
+  })
+  .refine(
+    (data) => Object.keys(data).length > 0,
+    "Provide at least one field to update."
+  );
+
+export const moveToInventorySchema = z.object({
+  items: z
+    .array(
+      z.object({
+        shoppingItemId: z.string().trim().min(1, "Shopping item ID is required."),
+        quantity: z.coerce
+          .number({ message: "Quantity must be a number." })
+          .positive("Quantity must be greater than 0.")
+          .max(10000),
+        unit: z.enum(INVENTORY_UNITS).default("pcs"),
+        category: z.enum(INVENTORY_CATEGORIES).default("Other"),
+        expiryDate: dateStringSchema,
+      })
+    )
+    .min(1, "Select at least one bought item to move.")
+    .max(50, "You can move up to 50 items at once."),
 });
 
 export function formatZodError(error) {

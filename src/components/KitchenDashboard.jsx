@@ -95,10 +95,10 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
 
         {/* 3-column kitchen wall on desktop: Left cabinet | Center Vintage Fridge | Right wall planner & notebook */}
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {/* LEFT: Grocery Basket & Pantry Cabinet -> Quick Add / Inventory */}
+          {/* LEFT: Grocery Basket -> Shopping List */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-4">
             <Link
-              href="/inventory?add=1"
+              href="/shopping"
               className="sketch-card-light sketch-interactive group flex flex-1 flex-col justify-between rounded-2xl p-5"
             >
               <div className="flex items-start justify-between gap-2">
@@ -107,11 +107,11 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
                     Grocery Basket
                   </span>
                   <h2 className="font-serif text-xl font-medium text-ink">
-                    Stock the Kitchen
+                    Shopping List
                   </h2>
                 </div>
                 <span className="rounded-full border border-ink/30 bg-sage-muted px-2.5 py-0.5 text-xs font-medium text-ink">
-                  + Add
+                  Market
                 </span>
               </div>
 
@@ -123,7 +123,7 @@ export default function KitchenDashboard({ user, previewItems, counts }) {
               <div className="drawer-slide rounded-xl border border-ink/75 bg-paper px-3.5 py-2.5 text-center">
                 <span className="mx-auto mb-1.5 block h-1.5 w-10 rounded-full border border-ink bg-rust/80" />
                 <p className="text-xs font-medium text-ink">
-                  Add new groceries & expiry dates →
+                  Manage list &amp; unpack into kitchen →
                 </p>
               </div>
             </Link>

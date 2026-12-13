@@ -14,6 +14,7 @@ function serializeShoppingItem(doc) {
     name: doc.name,
     quantity: doc.quantity,
     unit: doc.unit,
+    category: doc.category || "Other",
     isBought: Boolean(doc.isBought),
     sourceRecipeTitle: doc.sourceRecipeTitle || "",
     createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : null,
@@ -102,6 +103,7 @@ export async function POST(request) {
         normalizedName,
         quantity: item.quantity,
         unit: item.unit,
+        category: item.category || "Other",
         isBought: false,
         sourceRecipeTitle: item.sourceRecipeTitle || "",
       });

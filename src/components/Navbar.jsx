@@ -102,6 +102,24 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/shopping",
+    label: "List",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <path d="M5 10h14l-1.5 9h-11L5 10Z" />
+        <path d="M8 10c1-4 7-4 8 0" />
+      </svg>
+    ),
+  },
+  {
     href: "/profile",
     label: "Notebook",
     icon: (
