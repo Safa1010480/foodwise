@@ -22,6 +22,8 @@ export const INVENTORY_UNITS = [
   "dozen",
 ];
 
+export const INVENTORY_STORAGES = ["fridge", "pantry", "spices"];
+
 const InventoryItemSchema = new mongoose.Schema(
   {
     userId: {
@@ -58,6 +60,11 @@ const InventoryItemSchema = new mongoose.Schema(
       type: String,
       enum: INVENTORY_CATEGORIES,
       default: "Other",
+    },
+    storage: {
+      type: String,
+      enum: INVENTORY_STORAGES,
+      default: undefined,
     },
     expiryDate: {
       type: Date,

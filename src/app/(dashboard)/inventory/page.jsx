@@ -14,6 +14,13 @@ export default async function InventoryPage({ searchParams }) {
 
   const params = await searchParams;
   const initialOpenAdd = params?.add === "1";
+  const initialStorage =
+    typeof params?.storage === "string" ? params.storage : "All";
 
-  return <InventoryClient initialOpenAdd={initialOpenAdd} />;
+  return (
+    <InventoryClient
+      initialOpenAdd={initialOpenAdd}
+      initialStorage={initialStorage}
+    />
+  );
 }

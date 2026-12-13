@@ -9,6 +9,7 @@ import {
   inventoryRemoveSchema,
   inventoryUpdateSchema,
 } from "@/lib/validators";
+import { resolveStorage } from "@/lib/storage";
 import {
   getExpiryStatus,
   getTodayInPakistan,
@@ -26,6 +27,7 @@ function serializeItem(doc, todayStr) {
     quantity: doc.quantity,
     unit: doc.unit,
     category: doc.category,
+    storage: resolveStorage(doc),
     expiryDate,
     isExpiryEstimated: Boolean(doc.isExpiryEstimated),
     expiryStatus: expiry.status,
@@ -77,6 +79,9 @@ export async function PATCH(request, { params }) {
   }
   if (parsed.data.category !== undefined) {
     updateFields.category = parsed.data.category;
+  }
+  if (parsed.data.storage !== undefined) {
+    updateFields.storage = parsed.data.storage;
   }
   if (parsed.data.expiryDate !== undefined) {
     updateFields.expiryDate = parseDateOnlyToUtcNoon(parsed.data.expiryDate);

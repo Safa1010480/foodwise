@@ -9,11 +9,15 @@ import {
   PantryJarDoodle,
 } from "@/components/KitchenDoodles";
 import { INVENTORY_CATEGORIES, WASTE_REASONS } from "@/lib/validators";
+import { STORAGE_LABELS, STORAGE_OPTIONS } from "@/lib/storage";
 import { formatDisplayDate } from "@/lib/dates";
 
 const PAGE_LIMIT = 8;
 
-export default function InventoryClient({ initialOpenAdd = false }) {
+export default function InventoryClient({
+  initialOpenAdd = false,
+  initialStorage = "All",
+}) {
   const [items, setItems] = useState([]);
   const [pagination, setPagination] = useState({
     page: 1,
@@ -30,6 +34,9 @@ export default function InventoryClient({ initialOpenAdd = false }) {
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedStorage, setSelectedStorage] = useState(
+    STORAGE_OPTIONS.includes(initialStorage) ? initialStorage : "All"
+  );
   const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(true);
@@ -63,6 +70,7 @@ export default function InventoryClient({ initialOpenAdd = false }) {
       });
       if (searchQuery) params.set("q", searchQuery);
       if (selectedCategory !== "All") params.set("category", selectedCategory);
+      if (selectedStorage !== "All") params.set("storage", selectedStorage);
 
       const res = await fetch(`/api/inventory?${params.toString()}`, {
         cache: "no-store",
@@ -90,7 +98,7 @@ export default function InventoryClient({ initialOpenAdd = false }) {
     } finally {
       setLoading(false);
     }
-  }, [page, searchQuery, selectedCategory]);
+  }, [page, searchQuery, selectedCategory, selectedStorage]);
 
   useEffect(() => {
     fetchInventory();
@@ -146,10 +154,14 @@ export default function InventoryClient({ initialOpenAdd = false }) {
     setSearchInput("");
     setSearchQuery("");
     setSelectedCategory("All");
+    setSelectedStorage("All");
     setPage(1);
   }
 
-  const hasFilters = Boolean(searchQuery) || selectedCategory !== "All";
+  const hasFilters =
+    Boolean(searchQuery) ||
+    selectedCategory !== "All" ||
+    selectedStorage !== "All";
 
   return (
     <div className="space-y-6 animate-doodle-in">
@@ -222,6 +234,29 @@ export default function InventoryClient({ initialOpenAdd = false }) {
             placeholder="Search your shelves (e.g. milk, eggs, daal)..."
             className="w-full rounded-xl border-[1.5px] border-ink/55 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
           />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {["All", ...STORAGE_OPTIONS].map((spot) => {
+            const active = selectedStorage === spot;
+            return (
+              <button
+                key={spot}
+                type="button"
+                onClick={() => {
+                  setSelectedStorage(spot);
+                  setPage(1);
+                }}
+                className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+                  active
+                    ? "border-ink bg-rust text-cream"
+                    : "border-ink/35 bg-paper text-ink-muted hover:border-ink hover:text-ink"
+                }`}
+              >
+                {spot === "All" ? "All Storage" : STORAGE_LABELS[spot]}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex flex-wrap gap-1.5">

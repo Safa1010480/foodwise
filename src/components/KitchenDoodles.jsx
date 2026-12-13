@@ -10,13 +10,14 @@ export function KettleDoodle({ className = "w-16 h-16" }) {
       className={className}
     >
       {/* Steam wisps */}
-      <path
-        d="M36 14c-2-3 2-5 0-8M45 12c-2-2.5 1.5-4.5 0-7"
-        stroke="#1C1A17"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
+      <g className="animate-steam">
+        <path
+          d="M36 14c-2-3 2-5 0-8M45 12c-2-2.5 1.5-4.5 0-7"
+          stroke="#1C1A17"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </g>
       {/* Handle */}
       <path
         d="M25 32c0-13 30-13 30 0"
@@ -708,6 +709,265 @@ export function WasteJournalDoodle({ className = "w-20 h-20" }) {
         stroke="#B8532A"
         strokeWidth="1.5"
       />
+    </svg>
+  );
+}
+
+export function KitchenWindowHerbDoodle({ className = "w-32 h-36" }) {
+  return (
+    <svg
+      viewBox="0 0 132 148"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Window frame */}
+      <rect
+        x="16"
+        y="10"
+        width="100"
+        height="108"
+        rx="50"
+        fill="#FFFDF8"
+        stroke="#1C1A17"
+        strokeWidth="2"
+      />
+      <rect
+        x="23"
+        y="17"
+        width="86"
+        height="94"
+        rx="43"
+        fill="#EDF1E9"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+      />
+      {/* Window panes */}
+      <path
+        d="M66 17v94M23 64h86"
+        stroke="#1C1A17"
+        strokeWidth="1.6"
+      />
+      {/* Subtle sun rays inside window */}
+      <path
+        d="M38 34l10 10M48 28l8 8"
+        stroke="#1C1A17"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.35"
+      />
+      {/* Windowsill */}
+      <rect
+        x="10"
+        y="114"
+        width="112"
+        height="9"
+        rx="3"
+        fill="#F4EFE4"
+        stroke="#1C1A17"
+        strokeWidth="1.9"
+      />
+      {/* Potted herb sitting on the sill */}
+      <path
+        d="M66 94V74M66 87c-6-4-11-4-14-1 3 4 9 5 14 1ZM66 83c6-5 12-5 15-2-3 4-9 6-15 2ZM66 76c-4-5-7-9-4-12 4 1 7 6 4 12Z"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect
+        x="52"
+        y="94"
+        width="28"
+        height="5"
+        rx="1.5"
+        fill="#F3DFD5"
+        stroke="#1C1A17"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M55 99l3 15h16l3-15H55Z"
+        fill="#F3DFD5"
+        stroke="#1C1A17"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M60 106h12" stroke="#B8532A" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function HangingPansDoodle({ className = "w-36 h-24" }) {
+  return (
+    <svg
+      viewBox="0 0 160 104"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Wall rail */}
+      <path
+        d="M12 14h136"
+        stroke="#1C1A17"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle cx="16" cy="14" r="3" fill="#B8532A" stroke="#1C1A17" strokeWidth="1.5" />
+      <circle cx="144" cy="14" r="3" fill="#B8532A" stroke="#1C1A17" strokeWidth="1.5" />
+
+      {/* Hanging frying pan (sways gently) */}
+      <g className="animate-sway" style={{ transformOrigin: "44px 14px" }}>
+        <path d="M44 14v28" stroke="#1C1A17" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="44" cy="64" r="22" fill="#FAF6EE" stroke="#1C1A17" strokeWidth="2" />
+        <circle cx="44" cy="64" r="15" fill="#F4EFE4" stroke="#1C1A17" strokeWidth="1.3" />
+        <circle cx="44" cy="24" r="2.2" fill="#B8532A" />
+      </g>
+
+      {/* Hanging saucepan */}
+      <g className="animate-sway" style={{ transformOrigin: "96px 14px", animationDelay: "0.7s" }}>
+        <path d="M96 14v24" stroke="#1C1A17" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="96" cy="54" r="16" fill="#F3DFD5" stroke="#1C1A17" strokeWidth="1.9" />
+        <circle cx="96" cy="54" r="10" fill="#FAF6EE" stroke="#1C1A17" strokeWidth="1.2" />
+      </g>
+
+      {/* Hanging wooden ladle */}
+      <g className="animate-sway" style={{ transformOrigin: "130px 14px", animationDelay: "1.3s" }}>
+        <path d="M130 14v42" stroke="#1C1A17" strokeWidth="1.8" strokeLinecap="round" />
+        <path
+          d="M121 56h18c0 9-4 13-9 13s-9-4-9-13Z"
+          fill="#DCE5D7"
+          stroke="#1C1A17"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function JarShelfDoodle({ className = "w-36 h-24" }) {
+  return (
+    <svg
+      viewBox="0 0 160 96"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Jar 1 (tall pasta/daal jar) */}
+      <rect x="20" y="20" width="24" height="6" rx="2" fill="#B8532A" stroke="#1C1A17" strokeWidth="1.6" />
+      <rect x="17" y="26" width="30" height="44" rx="5" fill="#FAF6EE" stroke="#1C1A17" strokeWidth="1.8" />
+      <rect x="23" y="39" width="18" height="14" rx="2" fill="#F4EFE4" stroke="#1C1A17" strokeWidth="1.2" />
+      <path d="M27 45h10M28 49h8" stroke="#1C1A17" strokeWidth="1.2" strokeLinecap="round" />
+
+      {/* Jar 2 (spice jar) */}
+      <rect x="64" y="34" width="20" height="6" rx="2" fill="#DCE5D7" stroke="#1C1A17" strokeWidth="1.6" />
+      <rect x="61" y="40" width="26" height="30" rx="5" fill="#FAF6EE" stroke="#1C1A17" strokeWidth="1.8" />
+      <path d="M67 54h14M69 59h10" stroke="#B8532A" strokeWidth="1.4" strokeLinecap="round" />
+
+      {/* Jar 3 (stacked bowls) */}
+      <path
+        d="M102 52h36c0 11-8 18-18 18s-18-7-18-18Z"
+        fill="#DCE5D7"
+        stroke="#1C1A17"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M107 40h26c0 7-6 12-13 12s-13-5-13-12Z"
+        fill="#FAF6EE"
+        stroke="#1C1A17"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+
+      {/* Wooden wall shelf & brackets */}
+      <rect x="8" y="70" width="144" height="8" rx="3" fill="#F4EFE4" stroke="#1C1A17" strokeWidth="1.9" />
+      <path d="M26 78v10M134 78v10" stroke="#1C1A17" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * Draws an individual shelf item as a hand-drawn bottle, box, or jar,
+ * with a soft expiry tint (sage = fresh, warm rust = soon, terracotta = past).
+ */
+export function StorageContainerDoodle({
+  category,
+  storage,
+  expiryStatus = "fresh",
+  className = "w-11 h-12",
+}) {
+  const fill =
+    expiryStatus === "expired"
+      ? "#F3DFD5"
+      : expiryStatus === "expiring_soon"
+        ? "#FCEAD9"
+        : "#DCE5D7";
+  const accent =
+    expiryStatus === "expired"
+      ? "#A63D28"
+      : expiryStatus === "expiring_soon"
+        ? "#B8532A"
+        : "#6F876D";
+
+  // Bottle for Dairy & Beverages
+  if (category === "Dairy" || category === "Beverages") {
+    return (
+      <svg viewBox="0 0 48 56" fill="none" aria-hidden="true" className={className}>
+        <rect x="19" y="5" width="10" height="5" rx="1.5" fill={accent} stroke="#1C1A17" strokeWidth="1.6" />
+        <path
+          d="M20 10h8l4 10v28c0 2-1.5 3-3.5 3h-9c-2 0-3.5-1-3.5-3V20l4-10Z"
+          fill="#FAF6EE"
+          stroke="#1C1A17"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <rect x="17" y="25" width="14" height="14" rx="2" fill={fill} stroke="#1C1A17" strokeWidth="1.3" />
+        <path d="M20 31h8M21 35h6" stroke="#1C1A17" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // Vintage Box for Grains, Protein, Other
+  if (category === "Grains" || category === "Protein" || category === "Other") {
+    return (
+      <svg viewBox="0 0 48 56" fill="none" aria-hidden="true" className={className}>
+        <path
+          d="M11 16l6-6h20l-6 6H11Z"
+          fill={fill}
+          stroke="#1C1A17"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <rect x="11" y="16" width="20" height="33" rx="2" fill="#FAF6EE" stroke="#1C1A17" strokeWidth="1.8" />
+        <path
+          d="M31 16l6-6v33l-6 6V16Z"
+          fill="#F4EFE4"
+          stroke="#1C1A17"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <rect x="14.5" y="24" width="13" height="13" rx="1.5" fill={fill} stroke="#1C1A17" strokeWidth="1.2" />
+        <path d="M17 30h8" stroke={accent} strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // Mason / Spice Jar for Spices, Pantry, Produce (default)
+  const lidColor = storage === "spices" ? "#B8532A" : accent;
+  return (
+    <svg viewBox="0 0 48 56" fill="none" aria-hidden="true" className={className}>
+      <rect x="14" y="8" width="20" height="6" rx="2" fill={lidColor} stroke="#1C1A17" strokeWidth="1.6" />
+      <path
+        d="M15 14h18l4 6v26c0 2.5-2 4-4.5 4h-17c-2.5 0-4.5-1.5-4.5-4V20l4-6Z"
+        fill="#FAF6EE"
+        stroke="#1C1A17"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <rect x="15" y="26" width="18" height="13" rx="2" fill={fill} stroke="#1C1A17" strokeWidth="1.3" />
+      <path d="M19 31h10M20 35h8" stroke="#1C1A17" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }

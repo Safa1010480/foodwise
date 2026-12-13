@@ -5,6 +5,11 @@ import { useEffect, useState } from "react";
 import { compressGroceryImage, formatBytes } from "@/lib/imageCompress";
 import { INVENTORY_CATEGORIES, INVENTORY_UNITS } from "@/lib/validators";
 import { addDaysToDateString, getTodayInPakistan } from "@/lib/dates";
+import {
+  STORAGE_LABELS,
+  STORAGE_OPTIONS,
+  suggestStorageFromCategory,
+} from "@/lib/storage";
 import { VintageCameraDoodle } from "@/components/KitchenDoodles";
 
 export default function ScanClient({ initialQuota }) {
@@ -95,6 +100,7 @@ export default function ScanClient({ initialQuota }) {
           quantity: String(item.quantity),
           unit: item.unit,
           category: item.category,
+          storage: suggestStorageFromCategory(item.category),
           expiryDate: item.expiryDate,
           isExpiryEstimated: true,
           confirmed: false,
@@ -129,6 +135,7 @@ export default function ScanClient({ initialQuota }) {
         quantity: "1",
         unit: "pcs",
         category: "Produce",
+        storage: suggestStorageFromCategory("Produce"),
         expiryDate: defaultExpiry,
         isExpiryEstimated: false,
         confirmed: true,
@@ -163,6 +170,7 @@ export default function ScanClient({ initialQuota }) {
       quantity: Number(item.quantity),
       unit: item.unit,
       category: item.category,
+      storage: item.storage || suggestStorageFromCategory(item.category),
       expiryDate: item.expiryDate,
       isExpiryEstimated: item.isExpiryEstimated,
     }));
@@ -520,16 +528,39 @@ export default function ScanClient({ initialQuota }) {
                       </label>
                       <select
                         value={item.category}
-                        onChange={(e) =>
+                        onChange={(e) => {
+                          const nextCat = e.target.value;
                           updateDraftItem(item.tempId, {
-                            category: e.target.value,
-                          })
-                        }
+                            category: nextCat,
+                            storage: suggestStorageFromCategory(nextCat),
+                          });
+                        }}
                         className="mt-1 w-full rounded-xl border border-ink/45 bg-cream px-2 py-2 text-sm text-ink outline-none focus:border-ink focus:bg-white"
                       >
                         {INVENTORY_CATEGORIES.map((cat) => (
                           <option key={cat} value={cat}>
                             {cat}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+                        Storage
+                      </label>
+                      <select
+                        value={item.storage || suggestStorageFromCategory(item.category)}
+                        onChange={(e) =>
+                          updateDraftItem(item.tempId, {
+                            storage: e.target.value,
+                          })
+                        }
+                        className="mt-1 w-full rounded-xl border border-ink/45 bg-cream px-2 py-2 text-sm text-ink outline-none focus:border-ink focus:bg-white"
+                      >
+                        {STORAGE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {STORAGE_LABELS[opt]}
                           </option>
                         ))}
                       </select>

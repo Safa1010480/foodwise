@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { INVENTORY_CATEGORIES, INVENTORY_UNITS } from "@/lib/validators";
 import { addDaysToDateString, getTodayInPakistan } from "@/lib/dates";
+import {
+  STORAGE_LABELS,
+  STORAGE_OPTIONS,
+  resolveStorage,
+  suggestStorageFromCategory,
+} from "@/lib/storage";
 
 export default function InventoryForm({ item = null, onClose, onSaved }) {
   const isEditing = Boolean(item);
@@ -14,11 +20,22 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
   );
   const [unit, setUnit] = useState(item?.unit || "pcs");
   const [category, setCategory] = useState(item?.category || "Produce");
+  const [storage, setStorage] = useState(
+    item ? resolveStorage(item) : suggestStorageFromCategory("Produce")
+  );
+  const [storageTouched, setStorageTouched] = useState(isEditing);
   const [expiryDate, setExpiryDate] = useState(
     item?.expiryDate || defaultExpiry
   );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  function handleCategoryChange(nextCategory) {
+    setCategory(nextCategory);
+    if (!storageTouched) {
+      setStorage(suggestStorageFromCategory(nextCategory));
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -30,6 +47,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
       quantity: Number(quantity),
       unit,
       category,
+      storage,
       expiryDate,
     };
 
@@ -162,7 +180,7 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
               <select
                 id="item-category"
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
+                onChange={(e) => handleCategoryChange(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
               >
                 {INVENTORY_CATEGORIES.map((cat) => (
@@ -175,20 +193,44 @@ export default function InventoryForm({ item = null, onClose, onSaved }) {
 
             <div>
               <label
-                htmlFor="item-expiry"
+                htmlFor="item-storage"
                 className="block text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted"
               >
-                Expiry Date (PKT)
+                Storage Spot
               </label>
-              <input
-                id="item-expiry"
-                type="date"
-                required
-                value={expiryDate}
-                onChange={(e) => setExpiryDate(e.target.value)}
+              <select
+                id="item-storage"
+                value={storage}
+                onChange={(e) => {
+                  setStorage(e.target.value);
+                  setStorageTouched(true);
+                }}
                 className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
-              />
+              >
+                {STORAGE_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {STORAGE_LABELS[opt]}
+                  </option>
+                ))}
+              </select>
             </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="item-expiry"
+              className="block text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted"
+            >
+              Expiry Date (PKT)
+            </label>
+            <input
+              id="item-expiry"
+              type="date"
+              required
+              value={expiryDate}
+              onChange={(e) => setExpiryDate(e.target.value)}
+              className="mt-1.5 w-full rounded-xl border-[1.5px] border-ink/60 bg-cream px-4 py-2.5 text-sm text-ink outline-none transition focus:border-ink focus:bg-white"
+            />
           </div>
 
           {error && (

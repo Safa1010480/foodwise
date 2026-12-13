@@ -4,6 +4,11 @@ import { useRef, useState } from "react";
 import { INVENTORY_CATEGORIES, INVENTORY_UNITS } from "@/lib/validators";
 import { addDaysToDateString, getTodayInPakistan } from "@/lib/dates";
 import { getOrChoiceOptions } from "@/lib/ingredientParser";
+import {
+  STORAGE_LABELS,
+  STORAGE_OPTIONS,
+  suggestStorageFromCategory,
+} from "@/lib/storage";
 
 export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
   const defaultExpiry = addDaysToDateString(getTodayInPakistan(), 3);
@@ -20,6 +25,7 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
         quantity: String(item.quantity || 1),
         unit: item.unit || "pcs",
         category: item.category || "Other",
+        storage: suggestStorageFromCategory(item.category || "Other"),
         expiryDate: defaultExpiry,
       };
     })
@@ -52,6 +58,7 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
           quantity: Number(row.quantity),
           unit: row.unit,
           category: row.category,
+          storage: row.storage || suggestStorageFromCategory(row.category),
           expiryDate: row.expiryDate,
         })),
       };
@@ -156,7 +163,7 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
                   <div>
                     <label className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
                       Quantity
@@ -202,11 +209,13 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
                     </label>
                     <select
                       value={row.category}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        const nextCat = e.target.value;
                         updateRow(row.shoppingItemId, {
-                          category: e.target.value,
-                        })
-                      }
+                          category: nextCat,
+                          storage: suggestStorageFromCategory(nextCat),
+                        });
+                      }}
                       className="mt-1 w-full rounded-xl border border-ink/45 bg-cream px-2 py-2 text-sm text-ink outline-none focus:border-ink focus:bg-white"
                     >
                       {INVENTORY_CATEGORIES.map((cat) => (
@@ -218,6 +227,27 @@ export default function MoveToKitchenModal({ boughtItems, onClose, onMoved }) {
                   </div>
 
                   <div>
+                    <label className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+                      Storage
+                    </label>
+                    <select
+                      value={row.storage}
+                      onChange={(e) =>
+                        updateRow(row.shoppingItemId, {
+                          storage: e.target.value,
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-ink/45 bg-cream px-2 py-2 text-sm text-ink outline-none focus:border-ink focus:bg-white"
+                    >
+                      {STORAGE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {STORAGE_LABELS[opt]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="col-span-2 sm:col-span-1">
                     <label className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
                       Expiry (PKT)
                     </label>

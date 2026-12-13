@@ -4,10 +4,12 @@ import { getCurrentUser } from "@/lib/auth";
 import { InventoryItem } from "@/models/InventoryItem";
 import {
   INVENTORY_CATEGORIES,
+  STORAGE_OPTIONS,
   formatZodError,
   inventoryBatchSchema,
   inventoryItemSchema,
 } from "@/lib/validators";
+import { resolveStorage, suggestStorageFromCategory } from "@/lib/storage";
 import {
   getExpiryStatus,
   getTodayInPakistan,
@@ -29,6 +31,7 @@ function serializeItem(doc, todayStr) {
     quantity: doc.quantity,
     unit: doc.unit,
     category: doc.category,
+    storage: resolveStorage(doc),
     expiryDate,
     isExpiryEstimated: Boolean(doc.isExpiryEstimated),
     expiryStatus: expiry.status,
@@ -47,6 +50,7 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const q = (searchParams.get("q") || "").trim();
   const category = (searchParams.get("category") || "").trim();
+  const storage = (searchParams.get("storage") || "").trim().toLowerCase();
   const rawPage = Number.parseInt(searchParams.get("page") || "1", 10);
   const rawLimit = Number.parseInt(searchParams.get("limit") || "10", 10);
 
@@ -65,6 +69,18 @@ export async function GET(request) {
 
   if (category && category !== "All" && INVENTORY_CATEGORIES.includes(category)) {
     filter.category = category;
+  }
+
+  // Include legacy items without a stored `storage` field via their category suggestion
+  if (storage && STORAGE_OPTIONS.includes(storage)) {
+    const impliedCategories = INVENTORY_CATEGORIES.filter(
+      (cat) => suggestStorageFromCategory(cat) === storage
+    );
+    filter.$or = [
+      { storage },
+      { storage: { $exists: false }, category: { $in: impliedCategories } },
+      { storage: null, category: { $in: impliedCategories } },
+    ];
   }
 
   try {
@@ -159,6 +175,7 @@ export async function POST(request) {
       quantity: item.quantity,
       unit: item.unit,
       category: item.category,
+      storage: item.storage || suggestStorageFromCategory(item.category),
       expiryDate: parseDateOnlyToUtcNoon(item.expiryDate),
       isExpiryEstimated: Boolean(item.isExpiryEstimated),
     }));

@@ -71,20 +71,42 @@ body {
   box-shadow: 4.5px 4.5px 0 rgba(28, 26, 23, 0.2);
 }
 
-/* Entrance double doors (3D swing outward) */
+/* Subtle vintage ceramic kitchen tile backdrop for the landing wall */
+.kitchen-tile-wall {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(to right, rgba(28, 26, 23, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 26, 23, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Faint ruled vintage recipe index card lines */
+.recipe-index-card {
+  background-color: #fffdf8;
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 rgba(28, 26, 23, 0.14);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(28, 26, 23, 0.055) 28px
+  );
+}
+
+/* Entrance double doors (3D swing outward, under 1s total sequence) */
 .door-stage {
   perspective: 1300px;
 }
 
 .kitchen-door-left {
   transform-origin: left center;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   backface-visibility: hidden;
 }
 
 .kitchen-door-right {
   transform-origin: right center;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   backface-visibility: hidden;
 }
 
@@ -98,13 +120,13 @@ body {
 
 /* Cinematic camera push-in when walking through the open doors */
 .entrance-camera {
-  transform-origin: center 44%;
-  transition: transform 0.78s cubic-bezier(0.32, 0, 0.2, 1);
+  transform-origin: center 46%;
+  transition: transform 0.45s cubic-bezier(0.32, 0, 0.2, 1);
   will-change: transform;
 }
 
 .camera-push-in .entrance-camera {
-  transform: scale(2.35) translateY(-1.5%);
+  transform: scale(1.95) translateY(-1.5%);
 }
 
 /* Subtle warm vintage light blooming from inside the open kitchen */
@@ -225,13 +247,32 @@ body {
   }
 }
 
+@keyframes steamRise {
+  0% {
+    opacity: 0.15;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-5px);
+  }
+}
+
 .animate-doodle-in {
-  animation: doodleFadeIn 0.55s ease-out both;
+  animation: doodleFadeIn 0.5s ease-out both;
 }
 
 .animate-sway {
   animation: gentleSway 5.5s ease-in-out infinite;
   transform-origin: top center;
+}
+
+.animate-steam {
+  animation: steamRise 3.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,6 +290,7 @@ body {
 
   .animate-doodle-in,
   .animate-sway,
+  .animate-steam,
   .animate-kitchen-veil,
   .animate-kitchen-settle {
     animation: none !important;

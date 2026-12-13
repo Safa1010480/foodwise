@@ -33,6 +33,8 @@ export const INVENTORY_UNITS = [
   "dozen",
 ];
 
+export const STORAGE_OPTIONS = ["fridge", "pantry", "spices"];
+
 export const WASTE_REASONS = [
   "Expired",
   "Spoiled early",
@@ -118,6 +120,7 @@ export const inventoryItemSchema = z.object({
     .max(10000, "Quantity must be 10,000 or less."),
   unit: z.enum(INVENTORY_UNITS).default("pcs"),
   category: z.enum(INVENTORY_CATEGORIES).default("Other"),
+  storage: z.enum(STORAGE_OPTIONS).optional(),
   expiryDate: dateStringSchema,
   isExpiryEstimated: z.boolean().optional().default(false),
 });
@@ -144,6 +147,7 @@ export const inventoryUpdateSchema = z
       .optional(),
     unit: z.enum(INVENTORY_UNITS).optional(),
     category: z.enum(INVENTORY_CATEGORIES).optional(),
+    storage: z.enum(STORAGE_OPTIONS).optional(),
     expiryDate: dateStringSchema.optional(),
     isExpiryEstimated: z.boolean().optional(),
   })
@@ -269,6 +273,7 @@ export const moveToInventorySchema = z.object({
           .max(10000),
         unit: z.enum(INVENTORY_UNITS).default("pcs"),
         category: z.enum(INVENTORY_CATEGORIES).default("Other"),
+        storage: z.enum(STORAGE_OPTIONS).optional(),
         expiryDate: dateStringSchema,
       })
     )

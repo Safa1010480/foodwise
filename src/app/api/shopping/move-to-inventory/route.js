@@ -6,6 +6,7 @@ import { ShoppingItem } from "@/models/ShoppingItem";
 import { InventoryItem } from "@/models/InventoryItem";
 import { formatZodError, moveToInventorySchema } from "@/lib/validators";
 import { parseDateOnlyToUtcNoon } from "@/lib/dates";
+import { suggestStorageFromCategory } from "@/lib/storage";
 
 /**
  * Moves bought shopping items into the user's Kitchen Inventory.
@@ -78,6 +79,7 @@ export async function POST(request) {
         quantity: entry.quantity,
         unit: entry.unit,
         category: entry.category,
+        storage: entry.storage || suggestStorageFromCategory(entry.category),
         expiryDate: parseDateOnlyToUtcNoon(entry.expiryDate),
         isExpiryEstimated: false,
       });
