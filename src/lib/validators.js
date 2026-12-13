@@ -11,6 +11,52 @@ export const EQUIPMENT_OPTIONS = [
   "pressure-cooker",
 ];
 
+export const INVENTORY_CATEGORIES = [
+  "Produce",
+  "Dairy",
+  "Grains",
+  "Protein",
+  "Pantry",
+  "Spices",
+  "Beverages",
+  "Other",
+];
+
+export const INVENTORY_UNITS = [
+  "pcs",
+  "g",
+  "kg",
+  "ml",
+  "L",
+  "pack",
+  "cup",
+  "dozen",
+];
+
+export const WASTE_REASONS = [
+  "Expired",
+  "Spoiled early",
+  "Forgot about it",
+  "Cooked too much",
+  "Other",
+];
+
+function isValidCalendarDate(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const check = new Date(Date.UTC(year, month - 1, day));
+  return (
+    check.getUTCFullYear() === year &&
+    check.getUTCMonth() === month - 1 &&
+    check.getUTCDate() === day
+  );
+}
+
+export const dateStringSchema = z
+  .string()
+  .trim()
+  .refine(isValidCalendarDate, "Please choose a valid expiry date (YYYY-MM-DD).");
+
 export const registerSchema = z.object({
   name: z
     .string()
@@ -58,6 +104,57 @@ export const profileSchema = z.object({
       .array(z.enum(EQUIPMENT_OPTIONS))
       .max(EQUIPMENT_OPTIONS.length),
   }),
+});
+
+export const inventoryItemSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Item name is required.")
+    .max(80, "Item name must be 80 characters or fewer."),
+  quantity: z.coerce
+    .number({ message: "Quantity must be a number." })
+    .positive("Quantity must be greater than 0.")
+    .max(10000, "Quantity must be 10,000 or less."),
+  unit: z.enum(INVENTORY_UNITS).default("pcs"),
+  category: z.enum(INVENTORY_CATEGORIES).default("Other"),
+  expiryDate: dateStringSchema,
+  isExpiryEstimated: z.boolean().optional().default(false),
+});
+
+export const inventoryBatchSchema = z.object({
+  items: z
+    .array(inventoryItemSchema)
+    .min(1, "Add at least one item.")
+    .max(50, "You can add up to 50 items at once."),
+});
+
+export const inventoryUpdateSchema = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1, "Item name is required.")
+      .max(80, "Item name must be 80 characters or fewer.")
+      .optional(),
+    quantity: z.coerce
+      .number({ message: "Quantity must be a number." })
+      .positive("Quantity must be greater than 0.")
+      .max(10000, "Quantity must be 10,000 or less.")
+      .optional(),
+    unit: z.enum(INVENTORY_UNITS).optional(),
+    category: z.enum(INVENTORY_CATEGORIES).optional(),
+    expiryDate: dateStringSchema.optional(),
+    isExpiryEstimated: z.boolean().optional(),
+  })
+  .refine(
+    (data) => Object.keys(data).length > 0,
+    "Provide at least one field to update."
+  );
+
+export const inventoryRemoveSchema = z.object({
+  outcome: z.enum(["consumed", "wasted", "delete"]).default("delete"),
+  reason: z.string().trim().max(100).optional().default(""),
 });
 
 export function formatZodError(error) {

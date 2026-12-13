@@ -9,7 +9,9 @@ export default async function LoginPage({ searchParams }) {
   const params = await searchParams;
   const rawNext = typeof params?.next === "string" ? params.next : "";
   const safeNext =
-    rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/profile";
+    rawNext.startsWith("/") && !rawNext.startsWith("//")
+      ? rawNext
+      : "/inventory";
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">

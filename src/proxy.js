@@ -48,7 +48,7 @@ export async function proxy(request) {
   }
 
   if (isAuthPage && isAuthenticated) {
-    return NextResponse.redirect(new URL("/profile", request.url));
+    return NextResponse.redirect(new URL("/inventory", request.url));
   }
 
   return NextResponse.next();

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
-// Only real, active Stage 2 routes are listed here.
-// We will add Inventory, Scan, Alerts, Recipes, Shopping, and Waste as each stage ships.
+// Only real, active Stage 3 routes are listed here.
+// We will add Alerts, Scan, Recipes, Shopping, and Waste as each stage ships.
 const NAV_ITEMS = [
   {
     href: "/",
@@ -22,6 +22,26 @@ const NAV_ITEMS = [
       >
         <path d="M3 10.5 12 3l9 7.5" />
         <path d="M5 9.5V20h14V9.5" />
+      </svg>
+    ),
+  },
+  {
+    href: "/inventory",
+    label: "Inventory",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <path d="M4 7h16" />
+        <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+        <rect x="4" y="7" width="16" height="14" rx="2" />
+        <path d="M9 12h6" />
       </svg>
     ),
   },

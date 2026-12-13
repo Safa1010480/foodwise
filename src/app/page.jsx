@@ -4,16 +4,16 @@ import { getCurrentUser } from "@/lib/auth";
 
 const stageHighlights = [
   {
+    label: "Kitchen Inventory",
+    detail: "Add, edit, search, filter by category, and track expiry dates in Pakistan time.",
+  },
+  {
+    label: "Used, Wasted & Delete",
+    detail: "Real Used and Wasted actions feed your WasteLog for the upcoming dashboard.",
+  },
+  {
     label: "Private Student Accounts",
-    detail: "Bcrypt-hashed passwords, HTTP-only JWT cookies, and MongoDB-backed login rate limiting.",
-  },
-  {
-    label: "Two-Layer Route Security",
-    detail: "src/proxy.js guards private pages, and every API route verifies the logged-in user directly.",
-  },
-  {
-    label: "Food Preferences Profile",
-    detail: "Save your dietary rules, spice level, allergies, dislikes, and hostel cooking equipment.",
+    detail: "Bcrypt passwords, HTTP-only JWT cookies, login rate limiting, and food preferences.",
   },
 ];
 
@@ -54,10 +54,10 @@ export default async function HomePage() {
           <div className="flex items-center gap-2">
             {user ? (
               <Link
-                href="/profile"
+                href="/inventory"
                 className="rounded-full bg-forest px-4 py-2 text-xs font-medium text-ivory transition hover:bg-forest-light sm:text-sm"
               >
-                Open Profile
+                Open Kitchen
               </Link>
             ) : (
               <>
@@ -95,10 +95,10 @@ export default async function HomePage() {
           <div className="mt-7 flex flex-wrap items-center gap-3">
             {user ? (
               <Link
-                href="/profile"
+                href="/inventory"
                 className="inline-flex items-center justify-center rounded-full bg-forest px-6 py-3 text-sm font-medium text-ivory shadow-sm transition hover:bg-forest-light"
               >
-                Continue as {user.name}
+                Open Kitchen ({user.name})
               </Link>
             ) : (
               <>
@@ -128,10 +128,10 @@ export default async function HomePage() {
         <section className="mt-8 rounded-3xl border border-sage-soft/80 bg-ivory-warm/70 p-6">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-serif text-lg font-medium text-forest-dark">
-              What is active in Stage 2
+              What is active in Stage 3
             </h2>
             <span className="rounded-full border border-sage-soft bg-ivory px-3 py-1 text-xs font-medium text-forest">
-              Stage 2
+              Stage 3
             </span>
           </div>
           <ul className="mt-4 space-y-3.5">
@@ -154,8 +154,8 @@ export default async function HomePage() {
       </div>
 
       <footer className="mt-12 border-t border-sage-soft/70 pt-6 text-xs text-ink-muted">
-        Next up in Stage 3: private kitchen inventory with search, expiry
-        badges, and consumed/wasted tracking.
+        Next up in Stage 4: dedicated Expiry Alerts view and live alert badges
+        on your navigation bar.
       </footer>
     </main>
   );

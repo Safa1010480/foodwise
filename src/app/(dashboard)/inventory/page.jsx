@@ -1,0 +1,16 @@
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
+import InventoryClient from "@/components/InventoryClient";
+
+export const metadata = {
+  title: "Kitchen Inventory — FoodWise",
+};
+
+export default async function InventoryPage() {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  return <InventoryClient />;
+}

@@ -30,7 +30,7 @@ export default function RegisterPage() {
         return;
       }
 
-      router.push("/profile");
+      router.push("/inventory");
       router.refresh();
     } catch {
       setError("Network error. Make sure the server is running and try again.");
