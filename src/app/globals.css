@@ -7,7 +7,7 @@
   --color-paper-deep: #ebe3d3;
 
   --color-ink: #1c1a17;
-  --color-ink-muted: #5a5348;
+  --color-ink-muted: #453f36;
 
   --color-rust: #b8532a;
   --color-rust-dark: #943f1d;
@@ -42,6 +42,12 @@ body {
     transparent 1px
   );
   background-size: 22px 22px;
+}
+
+/* Make handwritten labels slightly larger and crisp */
+.font-hand {
+  font-size: 1.15em;
+  line-height: 1.2;
 }
 
 /* Hand-drawn vintage cookbook card & button surfaces */
@@ -275,6 +281,11 @@ body {
   animation: steamRise 3.2s ease-in-out infinite;
 }
 
+/* Smooth desktop sidebar & content width transition */
+.sidebar-transition {
+  transition: width 0.22s ease-out, margin-left 0.22s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kitchen-door-left,
   .kitchen-door-right,
@@ -284,7 +295,8 @@ body {
   .cream-curtain,
   .fridge-door,
   .drawer-slide,
-  .sketch-interactive {
+  .sketch-interactive,
+  .sidebar-transition {
     transition: none !important;
   }
 

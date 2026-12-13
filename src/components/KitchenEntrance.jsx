@@ -35,7 +35,7 @@ const HOW_IT_WORKS_CARDS = [
     step: "03",
     title: "Cook what you have",
     detail:
-      "Get hostel-friendly recipes ranked by what is already in your kitchen and expiring soon, with AI ingredient substitutions.",
+      "Get simple recipes ranked by what is already in your kitchen and expiring soon, with AI ingredient substitutions.",
     Doodle: RecipeBookDoodle,
   },
 ];
@@ -161,7 +161,7 @@ export default function KitchenEntrance({ user }) {
                   FoodWise
                 </span>
                 <p className="hidden font-hand text-sm text-rust sm:block">
-                  hostel kitchen companion
+                  kitchen companion
                 </p>
               </div>
             </div>
@@ -200,7 +200,7 @@ export default function KitchenEntrance({ user }) {
             }`}
           >
             <p className="font-hand text-xl font-semibold text-rust">
-              Welcome to your little hostel kitchen
+              Welcome to your little kitchen
             </p>
             <h1 className="mt-1 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
               Cook it before it spoils
@@ -251,11 +251,11 @@ export default function KitchenEntrance({ user }) {
 
                 {/* Left wooden counter segment */}
                 <div className="w-full">
-                  <div className="flex items-end justify-center gap-2 px-2">
-                    <KettleDoodle className="h-20 w-20" />
-                    <TeacupDoodle className="h-12 w-12" />
+                  <div className="relative z-10 flex items-end justify-center gap-2 px-2">
+                    <KettleDoodle className="-mb-3.5 h-20 w-20" />
+                    <TeacupDoodle className="-mb-3 h-12 w-12" />
                   </div>
-                  <div className="h-4 w-full rounded-t-md border-2 border-b-0 border-ink bg-paper-deep" />
+                  <div className="relative z-0 h-4 w-full rounded-t-md border-2 border-b-0 border-ink bg-paper-deep" />
                   <div className="flex h-24 w-full items-center justify-center border-x-2 border-ink bg-paper p-3">
                     <div className="flex h-full w-full items-center justify-center rounded-sm border border-ink/50 bg-cream/80">
                       <span className="h-2 w-8 rounded-full border border-ink bg-rust" />
@@ -351,8 +351,8 @@ export default function KitchenEntrance({ user }) {
                         className="kitchen-door-left absolute inset-y-0 left-0 z-20 w-1/2 rounded-tl-[144px] border-r border-ink bg-[#8FA387] p-2.5 shadow-[inset_-3px_0_6px_rgba(28,26,23,0.14)]"
                       >
                         <div className="flex h-full flex-col justify-between rounded-tl-[132px] border border-ink/85 bg-[#8FA387] p-2 shadow-[inset_1px_1px_0_rgba(255,255,255,0.22),inset_-2px_-2px_5px_rgba(28,26,23,0.12)]">
-                          <div className="grid h-24 grid-cols-2 grid-rows-2 gap-1 rounded-tl-[115px] border border-ink/85 bg-[#768A6E] p-1.5 shadow-[inset_0_2px_4px_rgba(28,26,23,0.18)] sm:h-28">
-                            <div className="rounded-tl-[95px] border border-ink/55 bg-[#FAF6EE]" />
+                          <div className="grid h-24 grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded-tl-[116px] border border-ink/85 bg-[#768A6E] p-1 shadow-[inset_0_2px_4px_rgba(28,26,23,0.18)] sm:h-28">
+                            <div className="rounded-tl-[108px] border border-ink/55 bg-[#FAF6EE]" />
                             <div className="border border-ink/55 bg-[#FAF6EE]" />
                             <div className="border border-ink/55 bg-[#FAF6EE]" />
                             <div className="border border-ink/55 bg-[#FAF6EE]" />
@@ -377,9 +377,9 @@ export default function KitchenEntrance({ user }) {
                         className="kitchen-door-right absolute inset-y-0 right-0 z-20 w-1/2 rounded-tr-[144px] border-l border-ink bg-[#8FA387] p-2.5 shadow-[inset_3px_0_6px_rgba(28,26,23,0.14)]"
                       >
                         <div className="flex h-full flex-col justify-between rounded-tr-[132px] border border-ink/85 bg-[#8FA387] p-2 shadow-[inset_-1px_1px_0_rgba(255,255,255,0.22),inset_2px_-2px_5px_rgba(28,26,23,0.12)]">
-                          <div className="grid h-24 grid-cols-2 grid-rows-2 gap-1 rounded-tr-[115px] border border-ink/85 bg-[#768A6E] p-1.5 shadow-[inset_0_2px_4px_rgba(28,26,23,0.18)] sm:h-28">
+                          <div className="grid h-24 grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded-tr-[116px] border border-ink/85 bg-[#768A6E] p-1 shadow-[inset_0_2px_4px_rgba(28,26,23,0.18)] sm:h-28">
                             <div className="border border-ink/55 bg-[#FAF6EE]" />
-                            <div className="rounded-tr-[95px] border border-ink/55 bg-[#FAF6EE]" />
+                            <div className="rounded-tr-[108px] border border-ink/55 bg-[#FAF6EE]" />
                             <div className="border border-ink/55 bg-[#FAF6EE]" />
                             <div className="border border-ink/55 bg-[#FAF6EE]" />
                           </div>
@@ -493,7 +493,7 @@ export default function KitchenEntrance({ user }) {
             </p>
           </div>
           <p className="shrink-0 font-hand text-base text-ink">
-            FoodWise · Hostel Kitchen
+            FoodWise · Little Kitchen
           </p>
         </div>
       </footer>
