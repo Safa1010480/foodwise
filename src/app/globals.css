@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Palette: Forest Green, Sage & Ivory */
+  --color-forest: #1b4332;
+  --color-forest-light: #2d6a4f;
+  --color-forest-dark: #102a1f;
+
+  --color-sage: #74967e;
+  --color-sage-soft: #dce5dc;
+  --color-sage-muted: #ebf0ea;
+
+  --color-ivory: #faf8f3;
+  --color-ivory-warm: #f2ede2;
+
+  /* Neutrals & Status Accents */
+  --color-ink: #1e2722;
+  --color-ink-muted: #526158;
+  --color-amber-warn: #c47d1a;
+  --color-terracotta: #b84a39;
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
