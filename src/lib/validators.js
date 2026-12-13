@@ -34,6 +34,9 @@ export const INVENTORY_UNITS = [
 ];
 
 export const STORAGE_OPTIONS = ["fridge", "pantry", "spices"];
+export const MEAL_DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+export const MEAL_SLOTS = ["breakfast", "lunch", "dinner"];
+export const MEAL_ENTRY_TYPES = ["recipe", "skip", "leftovers"];
 
 export const WASTE_REASONS = [
   "Expired",
@@ -279,6 +282,33 @@ export const moveToInventorySchema = z.object({
     )
     .min(1, "Select at least one bought item to move.")
     .max(50, "You can move up to 50 items at once."),
+});
+
+export const mealPlanEntrySchema = z
+  .object({
+    weekStart: dateStringSchema,
+    day: z.enum(MEAL_DAYS),
+    slot: z.enum(MEAL_SLOTS),
+    entryType: z.enum(MEAL_ENTRY_TYPES).optional().default("recipe"),
+    recipeId: z.string().trim().optional(),
+    label: z.string().trim().max(100).optional(),
+  })
+  .refine(
+    (data) => data.entryType !== "recipe" || Boolean(data.recipeId),
+    "Recipe ID is required when adding a recipe."
+  );
+
+export const mealPlanRemoveSchema = z.object({
+  weekStart: dateStringSchema,
+  entryId: z.string().trim().min(1, "Entry ID is required."),
+});
+
+export const mealPlanToShoppingSchema = z.object({
+  weekStart: dateStringSchema,
+  overrides: z
+    .record(z.string(), z.string().trim().min(1).max(80))
+    .optional()
+    .default({}),
 });
 
 export function formatZodError(error) {

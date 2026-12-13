@@ -113,3 +113,44 @@ export function formatDisplayDate(expiryDate) {
     year: "numeric",
   }).format(date);
 }
+
+const WEEKDAY_META = [
+  { key: "mon", label: "Mon", fullLabel: "Monday" },
+  { key: "tue", label: "Tue", fullLabel: "Tuesday" },
+  { key: "wed", label: "Wed", fullLabel: "Wednesday" },
+  { key: "thu", label: "Thu", fullLabel: "Thursday" },
+  { key: "fri", label: "Fri", fullLabel: "Friday" },
+  { key: "sat", label: "Sat", fullLabel: "Saturday" },
+  { key: "sun", label: "Sun", fullLabel: "Sunday" },
+];
+
+/**
+ * Returns the Monday ("YYYY-MM-DD") of the week containing `dateStr` (default today in PKT).
+ */
+export function getWeekStartInPakistan(dateStr = getTodayInPakistan()) {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  const dayOfWeek = utcDate.getUTCDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+  const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  return addDaysToDateString(dateStr, diffToMonday);
+}
+
+/**
+ * Returns the 7 days (Mon -> Sun) starting from `weekStartStr`.
+ */
+export function getWeekDays(weekStartStr) {
+  return WEEKDAY_META.map((meta, idx) => {
+    const dateStr = addDaysToDateString(weekStartStr, idx);
+    const shortDate = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "UTC",
+      day: "numeric",
+      month: "short",
+    }).format(parseDateOnlyToUtcNoon(dateStr));
+
+    return {
+      ...meta,
+      dateStr,
+      shortDate,
+    };
+  });
+}

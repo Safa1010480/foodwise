@@ -98,20 +98,11 @@ export default function ScanHistoryClient() {
   return (
     <div className="space-y-6 animate-doodle-in">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3">
-          <ScanLogbookDoodle className="mt-1 hidden h-16 w-16 shrink-0 sm:block" />
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Kitchen Scan Logbook
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Scan History
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Review past grocery photos, AI predictions vs. your edits, and
-              rate scan accuracy.
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <ScanLogbookDoodle className="hidden h-14 w-14 shrink-0 sm:block" />
+          <h1 className="font-serif text-3xl font-medium text-ink">
+            Scan History
+          </h1>
         </div>
 
         <Link

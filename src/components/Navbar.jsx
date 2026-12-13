@@ -106,6 +106,25 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/meal-plan",
+    label: "Meal Plan",
+    mobilePrimary: false,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5 shrink-0"
+      >
+        <rect x="3" y="4" width="18" height="17" rx="2" />
+        <path d="M8 2v4M16 2v4M3 10h18M8 14h3M13 14h3M8 18h3" />
+      </svg>
+    ),
+  },
+  {
     href: "/shopping",
     label: "Shopping",
     mobilePrimary: false,
@@ -247,12 +266,9 @@ export default function Navbar({
           >
             <TeacupDoodle className="h-10 w-10 shrink-0" />
             {!collapsed && (
-              <div>
-                <span className="font-serif text-xl font-semibold tracking-tight text-ink">
-                  FoodWise
-                </span>
-                <p className="font-hand text-sm text-rust">little kitchen</p>
-              </div>
+              <span className="font-serif text-xl font-semibold tracking-tight text-ink">
+                FoodWise
+              </span>
             )}
           </Link>
 

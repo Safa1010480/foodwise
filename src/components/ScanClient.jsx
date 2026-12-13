@@ -226,20 +226,11 @@ export default function ScanClient({ initialQuota }) {
     <div className="space-y-6 animate-doodle-in">
       {/* Header */}
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3">
-          <VintageCameraDoodle className="mt-1 hidden h-16 w-16 shrink-0 sm:block" />
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Snap & Stock · Gemini Vision
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Grocery Photo Scanner
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Snap a photo of groceries or a receipt. Review every AI-estimated
-              expiry date before saving.
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <VintageCameraDoodle className="hidden h-14 w-14 shrink-0 sm:block" />
+          <h1 className="font-serif text-3xl font-medium text-ink">
+            Grocery Photo Scanner
+          </h1>
         </div>
 
         <Link
@@ -387,7 +378,6 @@ export default function ScanClient({ initialQuota }) {
                 Detected Groceries ({draftItems.length})
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Scanned with <span className="font-mono">{scanModel}</span>.
                 Every AI-guessed expiry date is an{" "}
                 <strong className="text-ink">estimate</strong> — edit or tick
                 Confirm on each item before saving.

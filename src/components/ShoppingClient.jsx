@@ -340,20 +340,11 @@ export default function ShoppingClient() {
     <div className="space-y-6 animate-doodle-in">
       {/* Header */}
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3">
-          <GroceryBasketDoodle className="mt-1 hidden h-16 w-20 shrink-0 sm:block" />
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Market Basket &amp; Notes
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Shopping List
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Check off groceries as you buy them, then unpack them straight
-              into your kitchen shelves.
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <GroceryBasketDoodle className="hidden h-14 w-18 shrink-0 sm:block" />
+          <h1 className="font-serif text-3xl font-medium text-ink">
+            Shopping List
+          </h1>
         </div>
 
         <button
@@ -551,14 +542,9 @@ export default function ShoppingClient() {
           {boughtItems.length > 0 && (
             <section className="sketch-card rounded-3xl p-4 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-ink/35 pb-2">
-                <div>
-                  <p className="font-hand text-lg font-semibold text-sage">
-                    Checked Off · Ready to Unpack
-                  </p>
-                  <h2 className="font-serif text-lg font-medium text-ink">
-                    Bought ({boughtItems.length})
-                  </h2>
-                </div>
+                <h2 className="font-serif text-lg font-medium text-ink">
+                  Bought ({boughtItems.length})
+                </h2>
 
                 <button
                   type="button"

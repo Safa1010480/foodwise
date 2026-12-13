@@ -168,9 +168,6 @@ export default function ProfileForm({ initialUser }) {
         <h2 className="font-serif text-xl font-medium text-ink">
           Food Preferences
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">
-          Notes for your hostel cooking style and future recipe suggestions.
-        </p>
 
         <div className="mt-5">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">

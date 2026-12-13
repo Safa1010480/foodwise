@@ -127,27 +127,18 @@ export default function WasteClient() {
   return (
     <div className="space-y-6 animate-doodle-in">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3">
-          <WasteJournalDoodle className="mt-1 hidden h-16 w-16 shrink-0 sm:block" />
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Kitchen Habits Ledger · Pakistan Time
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Waste Dashboard
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              100% real counts from items you marked Used or Wasted — no
-              invented estimates.
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <WasteJournalDoodle className="hidden h-14 w-14 shrink-0 sm:block" />
+          <h1 className="font-serif text-3xl font-medium text-ink">
+            Waste Dashboard
+          </h1>
         </div>
 
         <Link
           href="/inventory"
           className="sketch-pill inline-flex items-center justify-center rounded-full bg-paper px-4 py-2 text-xs font-semibold text-ink hover:bg-paper-deep"
         >
-          Open Fridge Shelves →
+          All Items →
         </Link>
       </header>
 
@@ -237,12 +228,12 @@ export default function WasteClient() {
           <div className="grid gap-5 lg:grid-cols-2">
             <VintageBarChart
               title="Last 7 Days"
-              subtitle="Daily Used / Wasted counts (Pakistan time)"
+              subtitle="Daily Used / Wasted"
               buckets={data.weekly || []}
             />
             <VintageBarChart
               title="Last 6 Months"
-              subtitle="Monthly Used / Wasted counts (Pakistan time)"
+              subtitle="Monthly Used / Wasted"
               buckets={data.monthly || []}
             />
           </div>
@@ -253,9 +244,6 @@ export default function WasteClient() {
               <h2 className="font-serif text-xl font-medium text-ink">
                 Most Wasted Items
               </h2>
-              <p className="mt-0.5 text-xs text-ink-muted">
-                Items you have logged as wasted most often.
-              </p>
 
               {data.mostWasted?.length === 0 ? (
                 <p className="mt-4 rounded-2xl border border-dashed border-sage bg-sage-muted px-4 py-3 text-sm text-ink">
@@ -289,9 +277,6 @@ export default function WasteClient() {
               <h2 className="font-serif text-xl font-medium text-ink">
                 Recent Activity
               </h2>
-              <p className="mt-0.5 text-xs text-ink-muted">
-                Latest items marked Used or Wasted.
-              </p>
 
               <ul className="mt-4 space-y-2">
                 {(data.recentLogs || []).map((log) => (

@@ -21,21 +21,21 @@ const HOW_IT_WORKS_CARDS = [
     step: "01",
     title: "Snap your groceries",
     detail:
-      "Photograph groceries or receipts on your phone. FoodWise compresses the image, extracts items, and lets you confirm every expiry date.",
+      "Upload a grocery or receipt photo and confirm each estimated expiry date.",
     Doodle: VintageCameraDoodle,
   },
   {
     step: "02",
     title: "Get expiry alerts",
     detail:
-      "Track shelf dates in Pakistan time and spot anything due within 3 days on your kitchen reminder board before it spoils.",
+      "See what is due within 3 days before it gets forgotten at the back of the shelf.",
     Doodle: WallCalendarDoodle,
   },
   {
     step: "03",
     title: "Cook what you have",
     detail:
-      "Get simple recipes ranked by what is already in your kitchen and expiring soon, with AI ingredient substitutions.",
+      "Browse recipes ranked by what is in your kitchen and expiring soon.",
     Doodle: RecipeBookDoodle,
   },
 ];
@@ -156,14 +156,9 @@ export default function KitchenEntrance({ user }) {
           >
             <div className="flex items-center gap-2">
               <TeacupDoodle className="h-9 w-9 shrink-0" />
-              <div>
-                <span className="font-serif text-xl font-semibold tracking-tight text-ink">
-                  FoodWise
-                </span>
-                <p className="hidden font-hand text-sm text-rust sm:block">
-                  kitchen companion
-                </p>
-              </div>
+              <span className="font-serif text-xl font-semibold tracking-tight text-ink">
+                FoodWise
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -199,12 +194,13 @@ export default function KitchenEntrance({ user }) {
               isAnimating ? "pointer-events-none opacity-25" : "opacity-100"
             }`}
           >
-            <p className="font-hand text-xl font-semibold text-rust">
-              Welcome to your little kitchen
-            </p>
-            <h1 className="mt-1 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
+            <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
               Cook it before it spoils
             </h1>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Track your groceries, catch expiring food early, and cook what you
+              have.
+            </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
               <button
@@ -439,12 +435,9 @@ export default function KitchenEntrance({ user }) {
         className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8 sm:py-16"
       >
         <div className="text-center">
-          <p className="font-hand text-xl font-semibold text-rust">
-            Three simple steps
-          </p>
           <h2
             id="how-it-works-heading"
-            className="mt-1 font-serif text-3xl font-medium text-ink sm:text-4xl"
+            className="font-serif text-3xl font-medium text-ink sm:text-4xl"
           >
             How it works
           </h2>
@@ -459,7 +452,7 @@ export default function KitchenEntrance({ user }) {
               <div>
                 <div className="flex items-center justify-between border-b border-rust/40 pb-2">
                   <span className="font-hand text-lg font-bold text-rust">
-                    Recipe Card {step}
+                    {step}
                   </span>
                   <span className="h-2.5 w-2.5 rounded-full border border-ink bg-sage-soft" />
                 </div>

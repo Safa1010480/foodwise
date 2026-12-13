@@ -24,20 +24,10 @@ export default async function LoginPage({ searchParams }) {
       </Link>
 
       <section className="sketch-card-light rounded-3xl p-6 sm:p-8 animate-doodle-in">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Welcome back
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Sign in
-            </h1>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="font-serif text-3xl font-medium text-ink">Sign in</h1>
           <KettleDoodle className="h-14 w-14 shrink-0" />
         </div>
-        <p className="mt-2 text-sm text-ink-muted">
-          Step back inside your private hostel kitchen and shelf notes.
-        </p>
 
         <LoginForm nextPath={safeNext} />
       </section>

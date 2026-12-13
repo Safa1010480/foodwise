@@ -181,16 +181,9 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
       {/* Cozy Kitchen Header */}
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-hand text-xl font-semibold text-rust">
-            Welcome inside, {user?.name}
-          </p>
           <h1 className="font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-            Your Little Kitchen
+            {user?.name}&apos;s Kitchen
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">
-            Tap the fridge, pantry, or spice cabinet to open the doors. Tap any
-            jar, box, or bottle to mark it Used, Wasted, or Edit.
-          </p>
         </div>
 
         <div className="hidden items-end gap-2 sm:flex">
@@ -234,9 +227,6 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
           <div className="flex items-end gap-2">
             <TeacupDoodle className="h-9 w-9" />
             <PantryJarDoodle className="h-10 w-8" />
-            <span className="font-hand text-base text-ink-muted">
-              ~ tap any door to open ~
-            </span>
           </div>
           <HangingUtensilsDoodle className="h-10 w-24 sm:h-11 sm:w-28" />
         </div>
@@ -430,14 +420,11 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
             className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-base font-semibold text-rust">
-                Wall Planner
-              </span>
               <h2 className="font-serif text-lg font-medium text-ink">
                 Expiry Alerts ({alertTotal})
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Check items due within 3 days →
+                Due within 3 days →
               </p>
             </div>
             <WallCalendarDoodle className="h-14 w-14 shrink-0" />
@@ -448,14 +435,11 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
             className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-base font-semibold text-rust">
-                Grocery Basket
-              </span>
               <h2 className="font-serif text-lg font-medium text-ink">
                 Shopping List
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Check off &amp; unpack groceries →
+                Check off &amp; unpack →
               </p>
             </div>
             <GroceryBasketDoodle className="h-14 w-16 shrink-0" />
@@ -466,17 +450,29 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
             className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-base font-semibold text-rust">
-                Recipe Book
-              </span>
               <h2 className="font-serif text-lg font-medium text-ink">
-                Cook What&apos;s Fresh
+                Recipes
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Ranked meals &amp; AI swaps →
+                Cook what&apos;s fresh →
               </p>
             </div>
             <RecipeBookDoodle className="h-14 w-14 shrink-0" />
+          </Link>
+
+          <Link
+            href="/meal-plan"
+            className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
+          >
+            <div>
+              <h2 className="font-serif text-lg font-medium text-ink">
+                Meal Plan
+              </h2>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                Plan your week →
+              </p>
+            </div>
+            <WallCalendarDoodle className="h-14 w-14 shrink-0" />
           </Link>
 
           <Link
@@ -484,14 +480,11 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
             className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-base font-semibold text-rust">
-                AI Scanner
-              </span>
               <h2 className="font-serif text-lg font-medium text-ink">
                 Scan Photo
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Snap groceries &amp; confirm dates →
+                Add from groceries →
               </p>
             </div>
             <VintageCameraDoodle className="h-14 w-14 shrink-0" />
@@ -502,14 +495,11 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
             className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-base font-semibold text-sage">
-                Scan Logbook
-              </span>
               <h2 className="font-serif text-lg font-medium text-ink">
                 Past Scans
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Review photos &amp; rate accuracy →
+                Scan history →
               </p>
             </div>
             <ScanLogbookDoodle className="h-14 w-14 shrink-0" />
@@ -520,14 +510,11 @@ export default function KitchenDashboard({ user, initialItems = [] }) {
             className="sketch-card-light sketch-interactive flex items-center justify-between gap-3 rounded-2xl p-4"
           >
             <div>
-              <span className="font-hand text-base font-semibold text-sage">
-                Kitchen Ledger
-              </span>
               <h2 className="font-serif text-lg font-medium text-ink">
                 Waste Stats
               </h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Real Used vs. Wasted trends →
+                Used vs. wasted →
               </p>
             </div>
             <WasteJournalDoodle className="h-14 w-14 shrink-0" />

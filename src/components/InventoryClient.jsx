@@ -167,20 +167,11 @@ export default function InventoryClient({
     <div className="space-y-6 animate-doodle-in">
       {/* Header styled like opening the refrigerator */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3">
-          <PantryJarDoodle className="mt-1 hidden h-14 w-12 shrink-0 sm:block" />
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Inside the Refrigerator
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Kitchen Shelves
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Sorted by soonest expiry (Pakistan time). Mark items Used or
-              Wasted as you cook.
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <PantryJarDoodle className="hidden h-12 w-10 shrink-0 sm:block" />
+          <h1 className="font-serif text-3xl font-medium text-ink">
+            All Items
+          </h1>
         </div>
 
         <button
@@ -319,12 +310,9 @@ export default function InventoryClient({
 
       {/* Refrigerator Shelf Container */}
       <section className="sketch-card rounded-3xl p-4 sm:p-6">
-        <div className="mb-4 flex items-center justify-between border-b border-dashed border-ink/35 pb-2">
-          <span className="font-hand text-lg font-semibold text-ink-muted">
-            ~ chilled & pantry shelves ~
-          </span>
+        <div className="mb-4 flex items-center justify-end border-b border-dashed border-ink/35 pb-2">
           <span className="text-xs text-ink-muted">
-            {pagination.total} item{pagination.total === 1 ? "" : "s"} shown
+            {pagination.total} item{pagination.total === 1 ? "" : "s"}
           </span>
         </div>
 

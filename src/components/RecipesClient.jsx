@@ -206,20 +206,11 @@ export default function RecipesClient() {
     <div className="space-y-6 animate-doodle-in">
       {/* Header */}
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3">
-          <RecipeBookDoodle className="mt-1 hidden h-16 w-16 shrink-0 sm:block" />
-          <div>
-            <p className="font-hand text-xl font-semibold text-rust">
-              Vintage Kitchen Cookbook
-            </p>
-            <h1 className="font-serif text-3xl font-medium text-ink">
-              Recipe Suggestions
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Ranked by ingredient match &amp; expiry urgency, filtered by your
-              diet, allergies, and dislikes.
-            </p>
-          </div>
+        <div className="flex items-center gap-3">
+          <RecipeBookDoodle className="hidden h-14 w-14 shrink-0 sm:block" />
+          <h1 className="font-serif text-3xl font-medium text-ink">
+            Recipes
+          </h1>
         </div>
 
         <Link
@@ -639,14 +630,9 @@ export default function RecipesClient() {
                 {/* AI Explanation & Substitutions Box */}
                 {aiData && (
                   <div className="mt-4 space-y-3 rounded-2xl border-[1.5px] border-ink bg-cream p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-hand text-lg font-semibold text-rust">
-                        Chef&apos;s Note &amp; Substitutions
-                      </p>
-                      <span className="font-mono text-[11px] text-ink-muted">
-                        {aiData.modelName}
-                      </span>
-                    </div>
+                    <p className="font-hand text-lg font-semibold text-rust">
+                      Chef&apos;s Note &amp; Substitutions
+                    </p>
 
                     <p className="text-sm leading-relaxed text-ink">
                       {aiData.whyItFits}
