@@ -5,6 +5,7 @@ FoodWise is a mobile-first web app built to help students reduce food waste. Sty
 - **Author:** Safa Shafique (SAP ID: 70177808, Section: BSRAI(A), University of Lahore)
 - **Repository:** https://github.com/Safa1010480/foodwise
 - **Live App (Vercel):** https://foodwise-eosin.vercel.app
+- **Demo Video (Google Drive):** https://drive.google.com/drive/folders/1SS99HmVspOzI7qceMjh77UhT8TSUXcOP?usp=drive_link
 
 ### Evaluator Demo Account
 A pre-populated test account is ready on the live Vercel link with sample kitchen items, alerts, meal plans, scan history, and waste logs:
