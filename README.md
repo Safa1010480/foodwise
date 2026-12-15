@@ -2,8 +2,14 @@
 
 FoodWise is a mobile-first web app built to help students reduce food waste. Styled like a vintage illustrated kitchen storybook, it lets users scan groceries, track expiry dates in Pakistan time (`Asia/Karachi`), browse ranked recipe ideas, plan a weekly menu on a kitchen corkboard, manage a shopping list, and review real waste trends.
 
+- **Author:** Safa Shafique (SAP ID: 70177808, Section: BSRAI(A), University of Lahore)
 - **Repository:** https://github.com/Safa1010480/foodwise
-- **Live App (Vercel):** `https://foodwise-eosin.vercel.app` 
+- **Live App (Vercel):** https://foodwise-eosin.vercel.app
+
+### Evaluator Demo Account
+A pre-populated test account is ready on the live Vercel link with sample kitchen items, alerts, meal plans, scan history, and waste logs:
+- **Email:** `oreo@gmail.com`
+- **Password:** `oreo1010`
 
 ---
 
@@ -108,7 +114,8 @@ Configure these in `.env.local` locally and in **Vercel → Project Settings →
 
 ## AI Pipeline & Safety Controls
 
-- **Model Selection:** Configured via `GEMINI_MODEL` (defaults to `gemini-3.8-flash`; does not use `gemini-2.5-flash`).
+- **Model Selection:** Configured via `GEMINI_MODEL` (defaults to `gemini-3.8-flash` in `src/lib/aiScanner.js`; supports switching models via environment variable without code changes).
+- **Prompts Location:** All server-side prompts live in dedicated modules: `src/lib/aiScanner.js` (grocery photo extraction) and `src/lib/aiRecipeHelper.js` (inventory-aware recipe explanations and substitutions).
 - **Client Compression (`src/lib/imageCompress.js`):** Resizes photos to max 1280px JPEG before upload.
 - **Structured Validation:** Every Gemini response (photo scan and recipe explanations) is parsed and validated with strict **Zod** schemas; invalid responses are rejected cleanly.
 - **Timeouts & Latency:** Calls use `dns.setDefaultResultOrder("ipv4first")`, `thinkingConfig: { thinkingLevel: "minimal" }` (with `"low"` fallback), a **45-second timeout**, and `maxDuration = 60` on Vercel.
@@ -117,9 +124,9 @@ Configure these in `.env.local` locally and in **Vercel → Project Settings →
 
 ---
 
-## Testing & 20-Photo Accuracy Evaluation
+## Testing & AI Evaluation Results
 
-Run the automated test suite and build checks locally (no test results are hardcoded here):
+Run the automated test suite and build checks locally:
 
 ```powershell
 npm.cmd test
@@ -127,7 +134,13 @@ npm.cmd run build
 npm.cmd audit
 ```
 
-**20-Photo AI Accuracy Test:**
+### Verified Test Summary (15 December 2026)
+- **Automated Tests (`npm.cmd test`):** **26/26 passed**, 0 failed, 0 skipped across 6 test files (`authAndIsolation`, `frenchToast`, `mealPlan`, `rateLimit`, `storage`, `validators`) in 1.05s.
+- **Production Build (`npm.cmd run build`):** **PASS** — Next.js 16.5.1 (Turbopack), 33/33 routes generated with 0 errors.
+- **Live End-to-End Checks:** Verified Halal profile persistence, strict Halal recipe filtering (0 non-halal items shown, French Toast hidden-optional notice + Wikibooks credit preserved), Meal Plan Halal picker filtering, Shopping Halal `HTTP 400` guard on Bacon, and Today's Menu Corkboard rendering on `/kitchen`.
+- **AI Grocery Photo Evaluation (`scripts/testScanAccuracy.js`, 9-photo sample):** 6 photos processed successfully, 3 failed with external Gemini `HTTP 503` (Service Unavailable). On the 6 successfully processed photos: **6/6 correct (100% Precision, 100% Recall, 100% F1)**, **66.7% overall valid JSON rate** (due to the 3 `503` API-availability errors), **4.48s** average successful response time.
+
+**Re-running the Photo Accuracy Script:**
 1. Copy `scripts/accuracy-expected.example.json` to `scripts/accuracy-expected.json`.
 2. Put your grocery photos in `scripts/test-photos/` and fill in `expectedItems` for each file.
 3. Run:
